@@ -6,7 +6,7 @@ function Write-Flag([string]$Name, [string]$State, [string]$Detail) {
   "{0,-28} {1,-7} {2}" -f $Name, $State, $Detail | Write-Host
 }
 
-Write-Host "=== Audion DevOps preflight ==="
+Write-Host "=== Audion System Manager preflight ==="
 $admin = $false
 try {
   $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -17,7 +17,7 @@ Write-Flag "Admin/elevated" ($(if ($admin) { "OK" } else { "WARN" })) ($(if ($ad
 Write-Flag "PowerShell" "OK" ("{0} {1}" -f $PSVersionTable.PSEdition, $PSVersionTable.PSVersion)
 
 Write-Host ""
-Write-Host "=== Windows virtualization / WSL ==="
+Write-Host "=== Windows virtualization ==="
 try {
   $cpu = Get-CimInstance Win32_Processor -ErrorAction Stop | Select-Object -First 1
   $virt = [bool]$cpu.VirtualizationFirmwareEnabled
@@ -31,20 +31,13 @@ try {
 } catch {
   Write-Flag "Hypervisor present" "WARN" $_.Exception.Message
 }
-foreach ($feature in @("Microsoft-Windows-Subsystem-Linux", "VirtualMachinePlatform", "Microsoft-Hyper-V-All")) {
+foreach ($feature in @("VirtualMachinePlatform", "Microsoft-Hyper-V-All")) {
   try {
     $item = Get-WindowsOptionalFeature -Online -FeatureName $feature -ErrorAction Stop
     Write-Flag $feature ($(if ($item.State -eq "Enabled") { "OK" } else { "WARN" })) $item.State
   } catch {
     Write-Flag $feature "WARN" $_.Exception.Message
   }
-}
-if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
-  & wsl.exe --status *> $null
-  $wslExit = $LASTEXITCODE
-  Write-Flag "WSL status" ($(if ($wslExit -eq 0) { "OK" } else { "WARN" })) ("exit={0}" -f $wslExit)
-} else {
-  Write-Flag "WSL status" "WARN" "wsl.exe not found"
 }
 
 Write-Host ""

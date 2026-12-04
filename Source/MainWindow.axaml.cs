@@ -63,7 +63,7 @@ public partial class MainWindow : Window
         PixelGrid.Field(SourceBox);
 
         var version = Paths.Version;
-        Title = version is null ? "Audion DevOps Tools" : "Audion DevOps Tools v" + version;
+        Title = version is null ? "Audion System Manager" : "Audion System Manager v" + version;
         VersionText.Text = (version is null ? "version unknown" : "v" + version) + " • " + DateTime.Now.Year;
 
         _runner.Output += OnOutput;

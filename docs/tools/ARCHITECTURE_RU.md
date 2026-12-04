@@ -1,4 +1,4 @@
-# Audion DevOps Tools: Архитектура И Правила Развития
+# Audion System Manager — архитектура и правила развития
 
 Короткая архитектурная карта проекта для людей и AI-агентов, которые меняют поведение, GUI или service layer.
 
@@ -6,7 +6,7 @@
 
 ## Позиционирование
 
-Audion DevOps Tools - не generic Windows tuner и не debloater. Это project-local cockpit для точных Windows/WSL/virtualization/hardware/storage/network/policy/secrets операций.
+Audion System Manager оборачивает штатные операции Windows с сетью, устройствами, дисками, ассоциациями и переносом настроек. WSL, виртуальные машины и AI-память относятся к Audion Dev Manager.
 
 Главные свойства:
 
@@ -92,8 +92,6 @@ Runbook-и в `docs` нужны для быстрого поиска и безо
 
 - `BITRIX_HOSTS_RU.md`;
 - `NETWORK_CONNECTIVITY_RU.md`;
-- `WSL_TOOLKIT_RU.md`;
-- `VIRTUALIZATION_SWITCHER_RU.md`;
 - `DEFAULT_APPS_GUARD_RU.md`;
 - `ASSOCIATION_DEFENSE_RU.md`;
 - `HARDWARE_DRIVER_GUARD_RU.md`;
@@ -101,6 +99,8 @@ Runbook-и в `docs` нужны для быстрого поиска и безо
 - `OPENSSH_KEYKIT_RU.md`;
 - `CERTIFICATE_KEYKIT_RU.md`;
 - `MAINTENANCE_CLEANUP_RU.md`.
+
+В руководствах Dev Manager описаны текущие операции с WSL, виртуальными машинами и AI-памятью. Прежние описания в `docs\tools` относятся к Audion DevOps Tools.
 
 Internal/dev docs:
 

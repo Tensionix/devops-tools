@@ -39,7 +39,7 @@
     Clean - delete
 
 .PARAMETER Targets
-    Which caches. Default: pip, npm, nuget, temp, wintemp, claude, adobe. Add chrome explicitly.
+    Which caches. Default: pip, npm, nuget, temp, wintemp, adobe.
 
 .PARAMETER NuGetPackages
     Also clear ~\.nuget\packages.
@@ -56,7 +56,7 @@ param(
     [ValidateSet('Audit', 'Clean')]
     [string]$Mode = 'Audit',
 
-    [string[]]$Targets = @('pip', 'npm', 'nuget', 'temp', 'wintemp', 'claude', 'adobe'),
+    [string[]]$Targets = @('pip', 'npm', 'nuget', 'temp', 'wintemp', 'adobe'),
 
     [switch]$NuGetPackages,
 
@@ -217,7 +217,9 @@ if ($Targets -contains 'nuget') {
 }
 $olderFilter = { param($e) $e.LastWriteTime -lt $cutoff }
 if ($Targets -contains 'temp') {
-    Add-Plan 'temp' "Temp older than $TempAgeHours h" $env:TEMP $olderFilter
+    Add-Plan 'temp' "Temp older than $TempAgeHours h" $env:TEMP {
+        param($e) $e.Name -ne 'claude' -and $e.LastWriteTime -lt $cutoff
+    }
 }
 if ($Targets -contains 'wintemp') {
     $rights = if (Test-Administrator) { '' } else { 'needs administrator rights' }

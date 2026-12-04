@@ -63,7 +63,7 @@ public static class Guard
             File.WriteAllText(file, error.ToString(), new UTF8Encoding(true));
         }
         catch { }
-        try { MessageBoxW(IntPtr.Zero, Lang.T("GUI не запустился.") + "\n" + error.Message + "\n\n" + Lang.F("Лог: {0}", file), "Audion DevOps Tools", 0x10); }
+        try { MessageBoxW(IntPtr.Zero, Lang.T("GUI не запустился.") + "\n" + error.Message + "\n\n" + Lang.F("Лог: {0}", file), "Audion System Manager", 0x10); }
         catch { }
     }
 

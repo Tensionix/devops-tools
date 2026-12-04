@@ -1,0 +1,203 @@
+tool:
+  name: Audion DevOps Tools (historical AI operations)
+
+operation_groups:
+  - id: ai_backup
+    title: "AI data backup"
+    title_ru: "Бэкап данных AI"
+    description: "Discover local Claude, Codex and Grok chats and data; verify selective portable backups and Desktop profile availability."
+    description_ru: "Обнаружение локальных чатов и данных Claude, Codex и Grok; проверяемый выборочный перенос и состояние Desktop-профилей."
+    surface: "os_settings"
+    section: "os_personal"
+    children:
+      - id: ai_backup_inventory
+        title: "Inventory AI data"
+        title_ru: "Обнаружить данные AI"
+        description: "Read local AI profile availability, chats and data categories without changing profiles."
+        description_ru: "Показать локальные AI-профили, чаты и категории данных без изменения профилей."
+        service: "system_core.services.ai_transfer:run"
+        kind: "safe"
+        risk_level: "readonly"
+        parameters:
+          mode: "inventory"
+      - id: ai_backup_export
+        title: "Backup (export)"
+        title_ru: "Бэкап (экспорт)"
+        action_group: "AI CLI backup / restore"
+        action_group_ru: "AI CLI: бэкап / восстановление"
+        action_group_tone: "neutral"
+        action_tone: "medium"
+        description: "Atomically export Claude and Codex into output\\ai_backup, then verify its manifest and SHA-256 hashes."
+        description_ru: "Атомарно экспортировать Claude и Codex в output\\ai_backup, затем проверить manifest и SHA-256."
+        service: "system_core.services.devops_tools:ai_backup"
+        kind: "dangerous"
+        risk_level: "secret_export"
+        fields:
+          - id: essentials
+            type: "checkbox"
+            label: "Move only the essentials"
+            label_ru: "Перенести самое необходимое"
+            default: true
+            hint: "On keeps memory, settings, skills, plugins and automation. Off also adds caches, terminal sessions and the rest of the profiles. Chats go by the list below."
+            hint_ru: "Вкл сохраняет память, настройки, навыки, плагины и автоматизации. Выкл добавляет кэш, сессии терминала и остальное содержимое профилей. Чаты — по списку ниже."
+          - id: include_auth
+            type: "checkbox"
+            label: "Include authentication secrets"
+            label_ru: "Включить секреты авторизации"
+            default: false
+            hint: "Adds Claude .credentials.json and Codex auth.json when present. Treat the bundle like a password."
+            hint_ru: "Добавляет Claude .credentials.json и Codex auth.json, если они есть. Храните такой бэкап как пароль."
+          - id: export_chats
+            type: "multiselect"
+            label: "Chats"
+            label_ru: "Чаты"
+            options_source: "system_core.services.devops_tools:ai_backup_live_chat_options"
+            cache_seconds: 20
+            refresh_label: "Refresh chats"
+            refresh_label_ru: "Обновить список чатов"
+            selection_presets:
+              - mode: "all"
+                label: "All"
+                label_ru: "Все"
+              - mode: "none"
+                label: "None"
+                label_ru: "Ничего"
+            hint: "Ticked chats go into the backup in either mode, each with its whole conversation. Hover a chat for its date, folder and size."
+            hint_ru: "Отмеченные чаты попадут в бэкап в любом режиме, каждый со всей перепиской. Дата, папка и размер — в подсказке чата."
+        parameters:
+          mode: "export"
+      - id: ai_backup_import
+        title: "Restore (import)"
+        title_ru: "Восстановить (импорт)"
+        action_group: "AI CLI backup / restore"
+        action_group_ru: "AI CLI: бэкап / восстановление"
+        action_group_tone: "neutral"
+        action_tone: "danger"
+        description: "Verify the backup staged in input, preview changes by default, then overwrite only selected matching files; unrelated local files stay."
+        description_ru: "Проверить бэкап в input, по умолчанию показать план, затем заменить только выбранные совпадающие файлы; остальные локальные файлы сохраняются."
+        service: "system_core.services.devops_tools:ai_backup"
+        kind: "dangerous"
+        risk_level: "user_write"
+        fields:
+          - id: essentials
+            type: "checkbox"
+            label: "Restore only the essentials"
+            label_ru: "Восстановить только необходимое"
+            default: true
+            hint: "On ignores caches, terminal sessions and the rest of the profiles even when the staged bundle is full. Chats go by the list below."
+            hint_ru: "Вкл не импортирует кэш, сессии терминала и остальное содержимое профилей, даже если в input лежит полный бэкап. Чаты — по списку ниже."
+          - id: include_auth
+            type: "checkbox"
+            label: "Restore authentication secrets"
+            label_ru: "Восстановить секреты авторизации"
+            default: false
+          - id: dry_run
+            type: "checkbox"
+            label: "Dry run"
+            label_ru: "Пробный запуск"
+            default: true
+            hint: "Shows ADD/REPLACE/SAME without changing the profiles."
+            hint_ru: "Показывает ADD/REPLACE/SAME без изменения профилей."
+          - id: import_chats
+            type: "multiselect"
+            label: "Chats in the backup"
+            label_ru: "Чаты в бэкапе"
+            options_source: "system_core.services.devops_tools:ai_backup_bundle_chat_options"
+            cache_seconds: 5
+            refresh_label: "Refresh chats"
+            refresh_label_ru: "Обновить список чатов"
+            selection_presets:
+              - mode: "all"
+                label: "All"
+                label_ru: "Все"
+              - mode: "none"
+                label: "None"
+                label_ru: "Ничего"
+            hint: "Ticked chats are restored in either mode. Staged a new backup in input? Refresh the list first. Close the Claude app before restoring."
+            hint_ru: "Отмеченные чаты восстановятся в любом режиме. Положили новый бэкап в input — сначала обновите список. Перед восстановлением закройте приложение Claude."
+          - id: allow_foreign_paths
+            type: "checkbox"
+            label: "Allow saved absolute paths from another PC"
+            label_ru: "Разрешить абсолютные пути другого ПК"
+            default: false
+            advanced: true
+            hint: "Use only after reviewing the path warning printed by dry run."
+            hint_ru: "Включайте только после проверки предупреждения о путях в пробном запуске."
+          - id: allow_legacy
+            type: "checkbox"
+            label: "Allow legacy bundle without manifest"
+            label_ru: "Разрешить старый бэкап без описи"
+            default: false
+            advanced: true
+        parameters:
+          mode: "import"
+      - id: ai_backup_merge
+        title: "Merge Claude memory"
+        title_ru: "Объединить память Claude"
+        action_group: "AI CLI backup / restore"
+        action_group_ru: "AI CLI: бэкап / восстановление"
+        action_group_tone: "neutral"
+        action_tone: "medium"
+        description: "Verify the staged bundle and merge Claude .md memory, previewing by default. Name clashes are kept unless Overwrite is enabled."
+        description_ru: "Проверить бэкап в input и объединить .md-память Claude с текущей, по умолчанию показав план. Совпадения сохраняются, пока не включён Overwrite."
+        service: "system_core.services.devops_tools:ai_backup"
+        kind: "dangerous"
+        risk_level: "user_write"
+        fields:
+          - id: overwrite
+            type: "checkbox"
+            label: "Overwrite name clashes"
+            label_ru: "Перезаписывать совпадения"
+            default: false
+          - id: dry_run
+            type: "checkbox"
+            label: "Dry run"
+            label_ru: "Пробный запуск"
+            default: true
+          - id: allow_legacy
+            type: "checkbox"
+            label: "Allow legacy bundle without manifest"
+            label_ru: "Разрешить старый бэкап без описи"
+            default: false
+            advanced: true
+        parameters:
+          mode: "merge"
+      - id: ai_backup_rollback
+        title: "Roll back an import"
+        title_ru: "Откатить импорт по журналу"
+        description: "Verify recovery copies and preview restoring the state before an AI import. Conflicting later changes are preserved by default."
+        description_ru: "Проверить резервные копии и показать откат состояния до импорта AI. Последующие изменения по умолчанию сохраняются."
+        service: "system_core.services.ai_transfer:run"
+        kind: "dangerous"
+        risk_level: "user_write"
+        fields:
+          - id: journal_path
+            type: "file"
+            workbench_route: false
+            label: "Import journal"
+            label_ru: "Журнал импорта"
+            default: ""
+            hint: "Select backup/ai_import_.../journal.json from this copy of the program."
+            hint_ru: "Выберите backup/ai_import_.../journal.json этой копии программы."
+          - id: rollback_dry_run
+            type: "checkbox"
+            label: "Preview only"
+            label_ru: "Только показать план"
+            default: true
+          - id: rollback_overwrite
+            type: "checkbox"
+            label: "Replace changes made after import"
+            label_ru: "Заменять изменения, сделанные после импорта"
+            default: false
+        parameters:
+          mode: "rollback"
+      - id: ai_backup_open
+        title: "Open tool folder"
+        title_ru: "Открыть папку инструмента"
+        description: "Open tools\\ai_backup with the script and wrapper commands."
+        description_ru: "Открыть tools\\ai_backup со скриптом и обёртками."
+        service: "system_core.services.devops_tools:ai_backup"
+        kind: "safe"
+        parameters:
+          mode: "open_tool_folder"
+

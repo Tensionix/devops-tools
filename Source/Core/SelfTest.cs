@@ -124,7 +124,7 @@ public static class SelfTest
     {
         if (_told is not { } told) return;
         var ids = string.Join(",", told.Layout.Sections.Select(section => section.Id));
-        report.Check("sections: six sections by the subject of the work", ids == "network,wsl,drivers,defaults,transfer,system", ids);
+        report.Check("sections: the five Windows sections", ids == "network,drivers,defaults,transfer,system", ids);
         foreach (var language in new[] { "ru", "en" })
         {
             Lang.Set(language);
@@ -166,7 +166,7 @@ public static class SelfTest
         report.Check($"fields: {routed.Count} folders of the workbench are filled by the command, not drawn", routed.Count > 0 && routed.All(field => field.Route is "source" or "target" && !field.Drawn),
             string.Join(", ", routed.Where(field => field.Route is not ("source" or "target")).Select(field => field.Id)));
         var secrets = fields.Where(field => field.Password).Select(field => field.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        report.Check("fields: the four passwords are fields of a secret", string.Join(",", secrets) == "linux_password,pfx_password,wifi_main_password,wifi_second_password", string.Join(",", secrets));
+        report.Check("fields: Windows password fields are secret", string.Join(",", secrets) == "pfx_password,wifi_main_password,wifi_second_password", string.Join(",", secrets));
         var bookmarks = told.Operations().FirstOrDefault(node => node.Id == "browser_bookmarks_transfer_master");
         report.Check("fields: the form of the bookmarks carries the values the former window kept beside the manifest",
             bookmarks is not null && bookmarks.Fields.Any(field => field.Id == "bookmark_source") && bookmarks.Fields.Any(field => field.Id == "bookmark_browsers")

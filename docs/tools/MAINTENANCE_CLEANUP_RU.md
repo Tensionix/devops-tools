@@ -1,6 +1,6 @@
 # Maintenance And Cleanup
 
-Runbook для Codex Nuke, Python Nuke и очистки workspace.
+Порядок проверки кэшей, очистки Python и рабочей папки System Manager.
 
 Все поля операций — в справочнике команд `docs\COMMANDS_RU.md`; в окне это `СИСТЕМА -> ОЧИСТКА`.
 
@@ -10,25 +10,9 @@ Cleanup-команды должны удалять только свой scope. 
 
 Не используй cleanup как repair, если цель - понять проблему. Сначала диагностика, потом удаление.
 
-## Codex Nuke
+## Кэши
 
-`Codex session reset` - мягкий reset:
-
-- остановить Codex processes;
-- очистить sessions/cache;
-- сохранить auth, config и install.
-
-`Codex NUKE, keep CLI state` удаляет Codex Desktop artifacts, но сохраняет `~\.codex` для Codex CLI state.
-
-`Codex NUKE full` удаляет и desktop artifacts, и общий пользовательский Codex state. Это destructive операция: можно потерять sessions, локальный state и настройки.
-
-Перед реальным nuke:
-
-1. Закрой лишние Codex windows.
-2. Убедись, что нужные project files сохранены.
-3. Проверь scope в UI.
-4. Запусти audit/dry-run, если доступен.
-5. Только затем запускай real action.
+**Замерить кэши** показывает объём временных файлов старше суток, `pip`, `npm`, `NuGet` и медиакэша Adobe. Сверь список, прежде чем выбрать **Очистить кэши**. Windows Temp требует прав администратора.
 
 ## Python Nuke
 
@@ -63,9 +47,7 @@ Cleanup-команды должны удалять только свой scope. 
 Минимальная проверка:
 
 ```text
-Codex session reset      -> сохраняет auth/config/install
-Codex keep CLI state     -> сохраняет ~/.codex
-Codex full nuke          -> требует явное подтверждение
+Measure caches           -> показывает размеры и путь каждого кэша
 Python nuke dry run      -> перечисляет targets без удаления
 Clear workspace          -> target path внутри managed workspace
 ```

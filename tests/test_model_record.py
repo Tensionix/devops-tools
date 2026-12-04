@@ -25,13 +25,62 @@ from system_core.core.manifest import load_manifest  # noqa: E402
 
 RECORD = json.loads((ROOT / "tests" / "former_window_parameters.json").read_text(encoding="utf-8"))
 # Operations the window gained after the former window was recorded: no form, the parameters of the manifest alone.
-ADDED_AFTER_RECORD = {"cache_cleaner_temp", "cache_cleaner_adobe", "ai_backup_inventory"}
-WINDOW_AI_V3 = {"ai_backup_export", "ai_backup_import"}
-FORMS_ADDED_AFTER_RECORD = {"ai_backup_rollback"}
+ADDED_AFTER_RECORD = {"cache_cleaner_temp", "cache_cleaner_adobe"}
 # Operations of the former window that are gone since: the export of the documentation into PDF, which ran the
 # engine of Audion Office OCR AI beside the project (the owner, 15.10.2026: "remove the dependency and the PDF").
 # And the installer of the portable PowerShell: the program has its own, App\AudionPs.exe, since 2.0.0.
 REMOVED_AFTER_RECORD = {"docs_pdf_plan", "docs_pdf_render", "docs_pdf_open", "install_portable_powershell"}
+
+# Operations retired from System Manager when WSL and AI transfer moved to Dev Manager.
+REMOVED_AFTER_RECORD.update({
+    "ai_backup_export",
+    "ai_backup_import",
+    "ai_backup_merge",
+    "ai_backup_open",
+    "codex_nuke_audit",
+    "codex_nuke_dryrun",
+    "codex_nuke_full",
+    "codex_nuke_keep_cli_state",
+    "codex_nuke_session_reset",
+    "ubuntu_dev_open_btrfs_guide",
+    "ubuntu_dev_open_folder",
+    "ubuntu_dev_open_installer_script",
+    "ubuntu_dev_open_nvme_prep_script",
+    "ubuntu_dev_open_packages",
+    "ubuntu_dev_open_readme_ru",
+    "virt_hyperv_disable",
+    "virt_hyperv_enable",
+    "virt_mode_coexist",
+    "virt_mode_hyperv",
+    "virt_mode_thirdparty",
+    "virt_optimization_status",
+    "virt_sandbox_disable",
+    "virt_sandbox_enable",
+    "virt_status",
+    "wsl_backup",
+    "wsl_clone",
+    "wsl_delete",
+    "wsl_enable_features",
+    "wsl_import_in_place",
+    "wsl_install_distro",
+    "wsl_install_from_file",
+    "wsl_linux_account",
+    "wsl_linux_apt_update",
+    "wsl_linux_dev_packages",
+    "wsl_list",
+    "wsl_list_online",
+    "wsl_mc_skin",
+    "wsl_micro_baseline",
+    "wsl_move",
+    "wsl_neovim_base",
+    "wsl_register_all_vhdx",
+    "wsl_restore_from_backup",
+    "wsl_shutdown",
+    "wsl_status",
+    "wsl_system_status",
+    "wsl_terminate",
+    "wsl_update_engine",
+})
 # Forms changed after the record, checked by test_forms_changed_after_record instead (the owner, 28.10.2026):
 # the WinRE wizard lost its typed YES - the question before the run is the confirmation; the removable wipe
 # gained the Disk field and runs in the terminal of the program instead of asking the disk again in a console.
@@ -84,7 +133,7 @@ class ModelAgainstRecord(unittest.TestCase):
         return shown(model.build_parameters(node, values, ROOT / "input", ROOT / "output", ROOT))
 
     def test_every_operation_is_recorded(self) -> None:
-        runs = {node.id for node in model.all_nodes(self.manifest) if node.service} - set(model.CARD_OPERATIONS) - ADDED_AFTER_RECORD - FORMS_ADDED_AFTER_RECORD
+        runs = {node.id for node in model.all_nodes(self.manifest) if node.service} - set(model.CARD_OPERATIONS) - ADDED_AFTER_RECORD
         recorded = set(RECORD) - {"__bookmarks__"} - REMOVED_AFTER_RECORD
         self.assertEqual(sorted(runs - recorded), [])
         self.assertEqual(sorted(recorded - runs), [])

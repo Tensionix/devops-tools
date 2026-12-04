@@ -1,4 +1,4 @@
-# Audion DevOps Tools
+# Audion System Manager
 
 [English README](README_EN.md) · [User Guide](USER_GUIDE_EN.md) | [Русский README](README_RU.md) · [Руководство](USER_GUIDE_RU.md)
 
@@ -16,23 +16,18 @@
   - [Working Folders](#working-folders)
   - [Microsoft Documentation Behind It](#microsoft-documentation-behind-it)
 
-A portable shell for precise operations on Windows: the Linux subsystem,
-virtualisation, drivers and hardware, disks, networking, file associations, keys
-and certificates.
+Audion System Manager manages Windows networking, drivers, disks, file
+associations, environment settings and migration. Use Audion Dev Manager for
+WSL, virtual machines and transfer of agent memory.
 
 ## Why It Exists
 
-There is a class of tasks with no good tool for them. Not "speed up Windows" and
-not "strip out the bloat" — but do one precise thing and know exactly what you
-did: install a Linux distribution from a file, switch the machine between Hyper-V
-and a third-party hypervisor, stop Windows Update from replacing a graphics
-driver, snapshot file associations before and after installing something, export
-a certificate together with its private key.
+Stop Windows Update from replacing a graphics driver, compare associations before
+and after installation or export a certificate with its private key. Each
+operation shows its inputs and reports the result.
 
-Each of those is done by different means: `wsl.exe` here, `bcdedit` there, a
-registry policy somewhere else, PowerShell commands elsewhere again. They are all
-documented, but scattered — and half of them require remembering what to roll
-back if it goes wrong.
+The operations use Windows commands, policies and PowerShell. Each group puts
+status, backup and recovery controls close to the actions they support.
 
 This program gathers them in one place, with explicit parameters, risk labels, a
 backup before every change, and a live log.
@@ -44,8 +39,7 @@ administration tools rather than fighting the system.
 
 ## Principles
 
-**Wrap what is documented.** The Linux subsystem goes through `wsl.exe`. Wi-Fi
-profiles through `netsh wlan`. Associations through the deployment mechanism and
+**Wrap what is documented.** Wi-Fi profiles use `netsh wlan`. Associations use the deployment mechanism and
 machine-wide policy. Certificates through PowerShell over the system stores. User
 choice hashes and the protection around them are never bypassed by hand.
 
@@ -74,14 +68,12 @@ when explicitly asked.
 
 | section | about |
 |---|---|
-| Linux subsystem | features and updates, install from the network or a file, status, backup, clone, move, delete, register disks |
-| Virtualisation | read-only status and diagnostics, Hyper-V or third-party mode, coexistence, toggles with a boot-config backup and reboot warnings |
 | Networking | diagnostics, backup and restore of network state, proxy, adapters, sign-in to shared folders, Wi-Fi profiles, quick modes |
 | Hosts and Bitrix | redirecting an address to a local endpoint, endpoint detection, DNS and port status, byte-exact restoration of `hosts` from backup |
 | Associations | snapshot and comparison of defaults, policy protection, Microsoft built-in apps — remove, restore, keep removed — reinstall blocking, change tracking |
 | Hardware and drivers | blocking drivers from updates, graphics driver restrictions, driver store backup, HDMI and DisplayPort audio, disk inventory, recovery environment, SSD wizard |
 | Keys | export and import of SSH keys and certificates, gathering every credential into one folder with an inventory, moving to a new machine |
-| Maintenance | backup of command-assistant memory, cache cleanup, shortcuts, bundled file search |
+| Maintenance | cache cleanup, shortcuts, bundled file search |
 
 ## Next
 
@@ -125,7 +117,6 @@ devops_cli.cmd version
 Individual entry points for one section:
 
 ```bat
-cli\launcher_wsl.cmd
 cli\launcher_bitrix.cmd
 cli\launcher_default_apps.cmd
 cli\launcher_association_defense.cmd
@@ -193,7 +184,6 @@ chosen it is the `output` folder. Both rows remember earlier and pinned folders.
 * [Application defaults policy](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationdefaults)
 * [Associations through deployment servicing](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-default-application-association-servicing-command-line-options?view=windows-11)
 * [Wi-Fi profiles](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan)
-* [Linux subsystem commands](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
 
 Exports of SSH keys, certificates with private parts, and Wi-Fi passwords are
 sensitive: the resulting archives are stored as secrets.

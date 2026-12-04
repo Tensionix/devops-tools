@@ -1,12 +1,12 @@
 # Audion Build Licenses Scan Report
 
-- Project: **Audion DevOps Tools** (`audion-devops-tools`)
-- Run: `20261029T012227Z_audion-devops-tools_3b4181b5`
+- Project: **Audion System Manager** (`audion-system-manager`)
+- Run: `20261204T033555Z_audion-system-manager_1a3fa3bc`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**
-- Components: 101
-- Bundled: 101
+- Components: 100
+- Bundled: 100
 - Optional runtime: 0
 
 ## Issues
@@ -53,7 +53,7 @@ No issues detected.
 | Microsoft.Management.Infrastructure | `UNCHANGED` | 3.0.0 | 3.0.0 |
 | Microsoft.Management.Infrastructure.CimCmdlets | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.Management.Infrastructure.Runtime.Win | `UNCHANGED` | 3.0.0 | 3.0.0 |
-| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.14 | 10.0.14 |
+| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
 | Microsoft.PowerShell.Commands.Diagnostics | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.PowerShell.Commands.Management | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.PowerShell.Commands.Utility | `UNCHANGED` | 7.6.6 | 7.6.6 |
@@ -70,13 +70,12 @@ No issues detected.
 | Microsoft.WSMan.Management | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.WSMan.Runtime | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Newtonsoft.Json | `UNCHANGED` | 13.0.4 | 13.0.4 |
-| packaging | `UNCHANGED` | 26.3 | 26.3 |
-| pip | `UNCHANGED` | 26.2.2 | 26.2.2 |
+| packaging | `UNCHANGED` | 26.4 | 26.4 |
 | pluggy | `UNCHANGED` | 1.7.0 | 1.7.0 |
 | Pygments | `UNCHANGED` | 2.21.0 | 2.21.0 |
 | pytest | `UNCHANGED` | 9.2.0 | 9.2.0 |
 | Python Embedded | `UNCHANGED` | 3.12.x | 3.12.x |
-| PyYAML | `UNCHANGED` | 6.0.3 | 6.0.3 |
+| PyYAML | `UNCHANGED` | 6.0.4 | 6.0.4 |
 | runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
 | runtime.win-x64.runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
 | setuptools | `UNCHANGED` | 84.2.1 | 84.2.1 |

@@ -82,7 +82,7 @@ class CacheCleanerOnStand(unittest.TestCase):
                               text=True, encoding="utf-8", errors="replace", timeout=180)
 
     def test_audit_changes_nothing_and_tells_every_target(self) -> None:
-        told = self.run_cleaner("-Mode", "Audit")
+        told = self.run_cleaner("-Mode", "Audit", "-Targets", "temp,wintemp,claude,adobe")
         self.assertEqual(told.returncode, 0, told.stdout + told.stderr)
         for label in ("Temp older than 24 h", "Windows Temp older than 24 h", "Claude Code sessions idle 24 h", "Adobe Media Cache Files"):
             self.assertIn(label, told.stdout)
@@ -107,6 +107,13 @@ class CacheCleanerOnStand(unittest.TestCase):
         told = self.run_cleaner("-Mode", "Clean", "-Targets", "temp,everything")
         self.assertEqual(told.returncode, 2)
         self.assertTrue(self.old_temp.exists())
+
+    def test_windows_temp_cleanup_keeps_agent_scratch(self) -> None:
+        told = self.run_cleaner("-Mode", "Clean", "-Targets", "temp")
+        self.assertEqual(told.returncode, 0, told.stdout + told.stderr)
+        self.assertFalse(self.old_temp.exists())
+        self.assertTrue(self.idle.exists())
+        self.assertTrue(self.working.exists())
 
 
 if __name__ == "__main__":

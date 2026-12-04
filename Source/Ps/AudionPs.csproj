@@ -18,8 +18,8 @@
     <Nullable>enable</Nullable>
     <AssemblyName>AudionPs</AssemblyName>
     <RootNamespace>AudionDevOpsTools.Ps</RootNamespace>
-    <Product>Audion DevOps Tools</Product>
-    <AssemblyTitle>Audion DevOps Tools - PowerShell 7</AssemblyTitle>
+    <Product>Audion System Manager</Product>
+    <AssemblyTitle>Audion System Manager - PowerShell 7</AssemblyTitle>
     <!-- The number has one owner, config\version.json, as the window's has. -->
     <VersionFile>$(MSBuildProjectDirectory)\..\..\config\version.json</VersionFile>
     <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(VersionFile)')), '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</Version>

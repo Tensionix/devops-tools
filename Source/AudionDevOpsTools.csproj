@@ -14,8 +14,8 @@
     <RootNamespace>AudionDevOpsTools</RootNamespace>
     <!-- The description and the product of the exe: Windows names a taskbar pin, Task Manager
          and the Start menu by them. -->
-    <AssemblyTitle>Audion DevOps Tools</AssemblyTitle>
-    <Product>Audion DevOps Tools</Product>
+    <AssemblyTitle>Audion System Manager</AssemblyTitle>
+    <Product>Audion System Manager</Product>
     <!-- The number has one owner, config\version.json: the window shows it from there, and the
          exe says the same. -->
     <VersionFile>$(MSBuildProjectDirectory)\..\config\version.json</VersionFile>

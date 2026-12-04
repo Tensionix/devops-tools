@@ -1,4 +1,4 @@
-# Audion DevOps Tools — User Guide
+# Audion System Manager — User Guide
 
 [Русский](USER_GUIDE_RU.md) · [About](README_EN.md) · [Command Reference](COMMANDS_EN.md)
 
@@ -9,7 +9,6 @@
 - [Risk and Confirmation](#risk-and-confirmation)
 - [Reading the Window](#reading-the-window)
 - [Where the Working Data Lives](#where-the-working-data-lives)
-- [AI Transfer](#ai-transfer)
 - [The Sections](#the-sections)
 - [The Terminal](#the-terminal)
 - [Checks](#checks)
@@ -81,7 +80,7 @@ project flags rather than hidden yes/no prompts.
 
 ## Reading the Window
 
-Six sections are the large buttons under the header: NETWORK, WSL & VM, DRIVERS,
+The header has five sections. NETWORK, DRIVERS,
 DEFAULT APPS, EXPORT & IMPORT, SYSTEM. Under a section stand a line on what it
 holds and the row of its pages. A page is cards of operations; the cards of one
 job share a frame.
@@ -143,11 +142,7 @@ back from. It is not a cache or scratch space: network snapshots, registry
 branches, driver store exports, browser bookmarks before and after, certificates,
 SSH material, virtualisation and `hosts` backups.
 
-## AI Transfer
-
-The AI page lists local Claude Code, Codex (including compressed logs) and Grok conversations, Desktop profile availability and data categories. Chats and other data are selected independently. Preview is enabled initially; import reads the selected SOURCE and export uses TARGET. Conflicts are preserved unless explicitly replaced, and imports have recovery journals.
-
-See [AI data transfer](tools/AI_TRANSFER_EN.md) for supported versions and cloud-data limitations.
+Use Audion Dev Manager for WSL, virtual machine modes and AI profile transfer.
 
 ## The Sections
 
@@ -157,10 +152,9 @@ Windows specifics, and pitfalls.
 | section of the window | pages | details |
 |---|---|---|
 | NETWORK | link, Wi-Fi, DNS, repair, hosts | `tools\NETWORK_CONNECTIVITY_RU.md`, `tools\DNS_DOCTOR_RU.md`, `tools\BITRIX_HOSTS_RU.md` |
-| WSL & VM | WSL, setup, distribution, Ubuntu, Hyper-V | `tools\WSL_TOOLKIT_RU.md`, `tools\VIRTUALIZATION_SWITCHER_RU.md` |
 | DRIVERS | Windows Update, HWID lock, NVIDIA, Driver Store, audit | `tools\HARDWARE_DRIVER_GUARD_RU.md` |
 | DEFAULT APPS | Microsoft, Edge, policy, watch, snapshot, groups, report | `tools\ASSOCIATION_DEFENSE_RU.md`, `tools\DEFAULT_APPS_GUARD_RU.md` |
-| EXPORT & IMPORT | bundle, SSH, certificates, access, fonts & shell, bookmarks, AI CLI | `tools\MIGRATION_RU.md`, `tools\OPENSSH_KEYKIT_RU.md`, `tools\CERTIFICATE_KEYKIT_RU.md`, `tools\BROWSER_BOOKMARKS_MASTER_RU.md` |
+| EXPORT & IMPORT | bundle, SSH, certificates, access, fonts & shell, bookmarks | `tools\MIGRATION_RU.md`, `tools\OPENSSH_KEYKIT_RU.md`, `tools\CERTIFICATE_KEYKIT_RU.md`, `tools\BROWSER_BOOKMARKS_MASTER_RU.md` |
 | SYSTEM | environment, disks, cleanup, program | `tools\STORAGE_DISK_PROCEDURES_RU.md`, `tools\MAINTENANCE_CLEANUP_RU.md` |
 
 The subsystem documents are in Russian.
@@ -205,17 +199,14 @@ What is actually run before a release: the [checklist](SMOKE_TEST_RU.md) (Russia
 ### Section launchers
 
 ```bat
-cli\launcher_wsl.cmd
 cli\launcher_bitrix.cmd
 cli\launcher_default_apps.cmd
 cli\launcher_association_defense.cmd
 cli\launcher_hardware.cmd
-cli\launcher_codex_nuke.cmd
 cli\launcher_python_nuke.cmd
 ```
 
-The first ones go through the same manifest and service layer as the window. The
-last two wrap the built-in cleanup tools with elevation and typed confirmation.
+The first ones go through the same manifest and service layer as the window. Python cleanup requests elevation and confirmation.
 
 ### Operations from the command line
 

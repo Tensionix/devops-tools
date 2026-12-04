@@ -530,7 +530,7 @@ def test_gui_service_rejects_unknown_mode(service_project: Path, monkeypatch: py
 
 
 def test_manifest_scopes_fields_to_the_relevant_operation() -> None:
-    manifest = load_manifest(PROJECT_ROOT / "config" / "tool_manifest.yaml")
+    manifest = load_manifest(PROJECT_ROOT / "tests/fixtures/legacy_ai_manifest.yaml")
 
     def walk(nodes):
         for node in nodes:

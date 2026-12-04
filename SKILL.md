@@ -1,14 +1,16 @@
 ---
-name: audion-devops-tools
-description: Run, check and change Audion DevOps Tools - a portable Windows program for precise system operations - WSL and virtualisation, Windows Update and NVIDIA driver policy, HWID locks, the Driver Store, disks and WinRE, networking (adapters, Wi-Fi profiles, DNS, repair and backup, proxy, hosts and Bitrix, SMB sign-in), default-app associations, Microsoft apps and Edge, export and import of SSH keys, certificates, fonts, shell settings, accesses, bookmarks and AI CLI data, cleanup of Codex, Python and caches. Every operation runs through the console command devops_cli.cmd; the window App\AudionDevOpsTools.exe is its face. Use when asked which operation does a Windows system task, to run or dry-check an operation, to read its fields and options, to explain what it changes and how to roll it back, or to change, build and check the program itself.
+name: audion-system-manager
+description: Run and check the Windows operations of Audion System Manager using devops_cli.cmd. Use for networking, DNS, Wi-Fi, hosts, drivers, disks and WinRE, file associations, Windows profile migration, SSH and certificates, environment, caches and Python cleanup. Use when asked which operation does a Windows system task, how to check it, or how to review the inputs and roll it back.
 ---
 
-# Audion DevOps Tools
+# Audion System Manager
 
 A portable Windows program for precise system operations. `Start.exe` opens the window
 (`App\AudionDevOpsTools.exe`, C# on Avalonia 12, its own .NET runtime); every button of the window is an
 operation of the console command `devops_cli.cmd` (Python, `system_core\`), and the window runs nothing the
 command cannot. The scripts of the operations run with `App\AudionPs.exe`, PowerShell 7 under the program's name.
+
+Use the Audion Dev Manager skill for WSL, VM modes and AI memory. Use the Audion Get Tools skill for WinGet packages and vendor downloads.
 
 It is not a tuner or a debloater: each operation wraps one documented Windows mechanism, with explicit parameters,
 a risk label, a backup before a change, a confirmation and a log. Why things are as they are is in `MEMORY.md`;
@@ -44,25 +46,24 @@ and the log shows it replaced.
 | Section | Pages and their main operations |
 |---|---|
 | СЕТЬ (NETWORK) | ПОДКЛЮЧЕНИЕ: adapters (`network_adapter_apply`), LAN/Wi-Fi modes, Wi-Fi slots, `smb_network_login`; WI-FI: `network_wifi_status`, `network_wifi_connect`, export/import of profiles; DNS: `dns_status`, `dns_use_*`, `dns_repair`; РЕМОНТ: `network_status`, `network_backup`, `network_restore`, light/standard/nuclear repair, proxy; HOSTS: `bitrix_detect_endpoint`, `bitrix_status`, `bitrix_enable`, `bitrix_disable` |
-| WSL И VM | WSL: `wsl_system_status`, `wsl_enable_features`, `wsl_update_engine`, `wsl_list_online`, `wsl_install_distro`, `wsl_install_from_file`; НАСТРОЙКА: apt, account, dev packages, micro, mc, neovim; ДИСТРИБУТИВ: `wsl_backup`, `wsl_clone`, `wsl_move`, `wsl_import_in_place`, `wsl_restore_from_backup`, `wsl_register_all_vhdx`, `wsl_delete`; UBUNTU: installer materials; HYPER-V: `virt_status`, `virt_optimization_status`, `virt_mode_*`, Hyper-V and Sandbox toggles |
 | ДРАЙВЕРЫ (DRIVERS) | WINDOWS UPDATE: `driver_update_status`, block/unblock; ЗАМОК HWID: `hwid_driver_*`; NVIDIA: `nvidia_install`, driver block, `nvidia_audio_*`; DRIVER STORE: `driver_store_export`, `driver_store_restore`; АУДИТ: `driver_firmware_audit` |
 | АССОЦИАЦИИ (DEFAULT APPS) | MICROSOFT `default_apps_microsoft`, EDGE `default_apps_edge`, ПОЛИТИКА `default_apps_policy`, ОТСЛЕЖИВАНИЕ `default_apps_watch`, СНИМОК `default_apps_snapshot`, ГРУППЫ `default_apps_groups`, ОТЧЁТ `default_apps_overview` - each a form whose action field picks the step |
-| ЭКСПОРТ И ИМПОРТ | КОМПЛЕКТ `migration_*`; SSH `ssh_keykit_*`; СЕРТИФИКАТЫ `cert_*`; ДОСТУПЫ `access_*`; ШРИФТЫ И ОБОЛОЧКА `fonts_*`, `shell_*`; ЗАКЛАДКИ `browser_bookmarks_*`; AI CLI `ai_backup_export`, `ai_backup_import`, `ai_backup_merge` |
-| СИСТЕМА (SYSTEM) | СРЕДА: `preflight_status`, `runtime_status`, long paths; ДИСКИ: `storage_inventory`, `storage_disk_details`, SSD/NVMe wizard, removable disk, WinRE; ОЧИСТКА: `codex_nuke_*`, `python_nuke_*`, `cache_cleaner_*`, `cleanup_workspace`; ПРОГРАММА: `open_tool_folder`, `ripgrep_status` |
+| ЭКСПОРТ И ИМПОРТ | КОМПЛЕКТ `migration_*`; SSH `ssh_keykit_*`; СЕРТИФИКАТЫ `cert_*`; ДОСТУПЫ `access_*`; ШРИФТЫ И ОБОЛОЧКА `fonts_*`, `shell_*`; ЗАКЛАДКИ `browser_bookmarks_*` |
+| СИСТЕМА (SYSTEM) | СРЕДА: `preflight_status`, `runtime_status`, long paths; ДИСКИ: `storage_inventory`, `storage_disk_details`, SSD/NVMe wizard, removable disk, WinRE; ОЧИСТКА: `python_nuke_*`, `cache_cleaner_*`, `cleanup_workspace`; ПРОГРАММА: `open_tool_folder`, `ripgrep_status` |
 
 `devops_cli.cmd describe` gives every operation with its fields and defaults. Beside the SOURCE and TARGET rows,
 `cleanup_input_output` clears `input` and `output` of the program and nothing else.
 
 ## Rules
 
-- **The owner is at the machine for live switches.** Network adapters, DNS, Wi-Fi, proxy, hosts, drivers, policies,
-  the boot configuration and WSL features can cut the connection or need a reboot: do not run them in a check.
+- **The owner is at the machine for live switches.** Changes to network adapters, DNS, Wi-Fi, proxy, hosts, drivers,
+  policies or boot configuration can cut the connection or require a reboot. Keep system changes out of read-only checks.
   Operations with `elevated=True` ask UAC even for a status (`network_status`).
 - **Documented mechanisms only.** Default apps: DISM default app associations and the HKLM
   `DefaultAssociationsConfiguration` policy; never hand-edit `UserChoice` hashes; association snapshots read
   `UserChoice\ProgId` and never write it; no third-party association writer. `DefaultAssociationsConfiguration` is
   for Pro/Enterprise/Education/IoT Enterprise: on Home/Core apply refuses unless an explicit expert override is set.
-  `Suggested="true"` applies once per policy version on Windows 11 22H2+. WSL: official `wsl.exe` commands. Wi-Fi:
+  `Suggested="true"` applies once per policy version on Windows 11 22H2+. Wi-Fi:
   `netsh wlan`. SMB: `net use` in an external console; only computer/user pairs are stored. Drivers:
   `ExcludeWUDriversInQualityUpdate` and Device Installation Restrictions; NVIDIA HDMI/DP audio blocking targets only
   `HDAUDIO\FUNC_01&VEN_10DE...`, never broad `PCI\VEN_10DE...`. UCPD is diagnostic: never disabled or bypassed.

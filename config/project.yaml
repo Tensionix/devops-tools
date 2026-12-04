@@ -1,5 +1,5 @@
 project:
-  name: "Audion DevOps Tools"
+  name: "Audion System Manager"
   version: "0.1.0"
 
 safety:

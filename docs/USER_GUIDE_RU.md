@@ -1,4 +1,4 @@
-# Audion DevOps Tools — руководство
+# Audion System Manager — руководство
 
 [English](USER_GUIDE_EN.md) · [О программе](README_RU.md) · [Справочник команд](COMMANDS_RU.md)
 
@@ -10,7 +10,6 @@
 - [Как читать окно](#как-читать-окно)
 - [Где рабочие данные](#где-рабочие-данные)
 - [Разделы](#разделы)
-- [Перенос AI](#перенос-ai)
 - [Терминал](#терминал)
 - [Проверка](#проверка)
 - [Техническая часть](#техническая-часть)
@@ -81,7 +80,7 @@ runtime\python.exe system_core\cli_operation.py <операция> --yes-i-under
 
 ## Как читать окно
 
-Шесть разделов — большие кнопки под шапкой: СЕТЬ, WSL И VM, ДРАЙВЕРЫ, АССОЦИАЦИИ,
+Пять разделов — большие кнопки под шапкой. СЕТЬ, ДРАЙВЕРЫ, АССОЦИАЦИИ,
 ЭКСПОРТ И ИМПОРТ, СИСТЕМА. Под разделом — строка о том, что в нём, и ряд его
 страниц. Страница — карточки операций; карточки одного дела стоят в общей рамке.
 
@@ -151,10 +150,9 @@ workspace\    рабочие папки инструментов
 | раздел окна | страницы | подробно |
 |---|---|---|
 | СЕТЬ | ПОДКЛЮЧЕНИЕ, WI-FI, DNS, РЕМОНТ, HOSTS | `tools\NETWORK_CONNECTIVITY_RU.md`, `tools\DNS_DOCTOR_RU.md`, `tools\BITRIX_HOSTS_RU.md` |
-| WSL И VM | WSL, НАСТРОЙКА, ДИСТРИБУТИВ, UBUNTU, HYPER-V | `tools\WSL_TOOLKIT_RU.md`, `tools\VIRTUALIZATION_SWITCHER_RU.md` |
 | ДРАЙВЕРЫ | WINDOWS UPDATE, ЗАМОК HWID, NVIDIA, DRIVER STORE, АУДИТ | `tools\HARDWARE_DRIVER_GUARD_RU.md` |
 | АССОЦИАЦИИ | MICROSOFT, EDGE, ПОЛИТИКА, ОТСЛЕЖИВАНИЕ, СНИМОК, ГРУППЫ, ОТЧЁТ | `tools\ASSOCIATION_DEFENSE_RU.md`, `tools\DEFAULT_APPS_GUARD_RU.md` |
-| ЭКСПОРТ И ИМПОРТ | КОМПЛЕКТ, SSH, СЕРТИФИКАТЫ, ДОСТУПЫ, ШРИФТЫ И ОБОЛОЧКА, ЗАКЛАДКИ, AI CLI | `tools\MIGRATION_RU.md`, `tools\OPENSSH_KEYKIT_RU.md`, `tools\CERTIFICATE_KEYKIT_RU.md`, `tools\BROWSER_BOOKMARKS_MASTER_RU.md` |
+| ЭКСПОРТ И ИМПОРТ | КОМПЛЕКТ, SSH, СЕРТИФИКАТЫ, ДОСТУПЫ, ШРИФТЫ И ОБОЛОЧКА, ЗАКЛАДКИ | `tools\MIGRATION_RU.md`, `tools\OPENSSH_KEYKIT_RU.md`, `tools\CERTIFICATE_KEYKIT_RU.md`, `tools\BROWSER_BOOKMARKS_MASTER_RU.md` |
 | СИСТЕМА | СРЕДА, ДИСКИ, ОЧИСТКА, ПРОГРАММА | `tools\STORAGE_DISK_PROCEDURES_RU.md`, `tools\MAINTENANCE_CLEANUP_RU.md` |
 
 Два коротких порядка стоит знать наизусть.
@@ -168,11 +166,7 @@ workspace\    рабочие папки инструментов
 портов → включить подмену → поработать → выключить подмену. Выключение
 возвращает `hosts` побитово из копии, названной в служебном комментарии.
 
-## Перенос AI
-
-Страница AI показывает локальные переписки Claude Code, Codex (включая сжатые сессии) и Grok, доступность Desktop-профилей и категории данных. Чаты выбираются независимо от памяти и настроек; пробный запуск включён по умолчанию. Для восстановления используется выбранный ИСТОЧНИК, для бэкапа — НАЗНАЧЕНИЕ. Конфликты сохраняются, пока замена не разрешена явно; предусмотрен откат по журналу.
-
-Подробности, поддержанные версии и границы облачных данных: [Перенос данных AI](tools/AI_TRANSFER_RU.md).
+WSL, режимы виртуальных машин и перенос AI-памяти открываются в Audion Dev Manager.
 
 ## Терминал
 
@@ -201,18 +195,14 @@ runtime\python.exe -m pytest -q
 ### Запуск отдельных разделов
 
 ```bat
-cli\launcher_wsl.cmd
 cli\launcher_bitrix.cmd
 cli\launcher_default_apps.cmd
 cli\launcher_association_defense.cmd
 cli\launcher_hardware.cmd
-cli\launcher_codex_nuke.cmd
 cli\launcher_python_nuke.cmd
 ```
 
-Первые идут через тот же слой описаний и служб, что и окно. Последние два —
-обёртки над встроенными средствами очистки с запросом прав и подтверждением
-вводом.
+Первые идут через тот же слой описаний и служб, что и окно. Очистка Python запрашивает права и подтверждение.
 
 ### Операции из командной строки
 

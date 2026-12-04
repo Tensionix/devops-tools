@@ -10,11 +10,12 @@ from system_core.core.manifest import load_manifest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "tests" / "fixtures"
 
 
 @pytest.fixture(scope="module")
 def manifest():
-    return load_manifest(ROOT / "config/tool_manifest.yaml")
+    return load_manifest(FIXTURES / "legacy_ai_manifest.yaml")
 
 
 def ai_page(layout):
@@ -23,7 +24,7 @@ def ai_page(layout):
 
 
 def test_ai_uses_two_persistent_modes_with_import_utilities(manifest):
-    layout = window_layout.load(ROOT / "config")
+    layout = window_layout.load(FIXTURES / "legacy_ai_layout")
     page = ai_page(window_layout.describe(layout, manifest))
     transfer = page["cards"][0]
     assert transfer["kind"] == "pick"
@@ -51,19 +52,19 @@ def test_ai_filters_are_three_full_width_rows_and_lists_keep_their_groups(manife
 
 
 def test_tab_dependencies_are_validated(manifest):
-    layout = window_layout.load(ROOT / "config")
+    layout = window_layout.load(FIXTURES / "legacy_ai_layout")
     ai_page(layout)["cards"][1]["when_picked"] = "unknown"
     assert any("unknown tab" in problem for problem in window_layout.problems(layout, manifest))
 
 
 def test_only_one_tabbed_pick_is_allowed_per_page(manifest):
-    layout = window_layout.load(ROOT / "config")
+    layout = window_layout.load(FIXTURES / "legacy_ai_layout")
     page = ai_page(layout)
     page["cards"].append(deepcopy(page["cards"][0]))
     assert any("more than one tabbed pick" in problem for problem in window_layout.problems(layout, manifest))
 
 
 def test_tabbed_view_requires_a_pick(manifest):
-    layout = window_layout.load(ROOT / "config")
+    layout = window_layout.load(FIXTURES / "legacy_ai_layout")
     ai_page(layout)["cards"][1]["view"] = "tabs"
     assert any("is not a pick" in problem for problem in window_layout.problems(layout, manifest))

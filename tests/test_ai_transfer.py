@@ -261,7 +261,7 @@ def test_unknown_selection_and_profile_overlap_fail(tmp_path, isolated):
 
 
 def test_new_form_is_explicit_and_legacy_cli_parameters_are_preserved():
-    manifest = load_manifest(ROOT / "config/tool_manifest.yaml")
+    manifest = load_manifest(ROOT / "tests/fixtures/legacy_ai_manifest.yaml")
     node = operation_model.find_node(manifest, "ai_backup_export")
     original = operation_model.build_parameters(node, {}, ROOT / "input", ROOT / "output", ROOT)
     assert "transfer_version" not in original
@@ -342,7 +342,7 @@ def test_legacy_without_manifest_requires_explicit_permission(tmp_path, isolated
 
 
 def test_native_forms_keep_import_and_export_selection_independent():
-    manifest = load_manifest(ROOT / "config/tool_manifest.yaml")
+    manifest = load_manifest(ROOT / "tests/fixtures/legacy_ai_manifest.yaml")
     nodes = [operation_model.find_node(manifest, identity) for identity in sorted(ai_form.OPERATIONS)]
     ids = [{field["id"] for field in ai_form.fields_for(node.id, node.fields) if not field.get("hidden")} for node in nodes]
     assert not ids[0] & ids[1]

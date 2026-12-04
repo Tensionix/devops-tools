@@ -189,127 +189,6 @@ sections:
               - {op: bitrix_disable, is: "off", title: "OFF", title_ru: "ВЫКЛЮЧЕНА", icon: toggle-left}
           - {op: bitrix_restore, block: "Roll back", block_ru: "Откат", icon: history}
 
-  - id: wsl
-    title: "WSL & VM"
-    title_ru: "WSL И VM"
-    about: "WSL, Ubuntu on a disk, the hypervisor, the sandbox"
-    about_ru: "WSL, Ubuntu на диск, гипервизор, песочница"
-    icon: box
-    pages:
-      - id: wsl
-        title: "WSL"
-        title_ru: "WSL"
-        about: "The engine of WSL, the distributions there are and their install"
-        about_ru: "Движок WSL, какие дистрибутивы есть и их установка"
-        icon: terminal
-        cards:
-          - op: wsl_system_status
-            block: "Engine"
-            block_ru: "Движок"
-            icon: scan-search
-            guests:
-              - {op: wsl_enable_features, icon: power, tone: run}
-              - {op: wsl_update_engine, icon: refresh-cw}
-              - {op: wsl_shutdown, icon: square}
-          - op: wsl_status
-            block: "What there is"
-            block_ru: "Что есть"
-            icon: list
-            guests:
-              - {op: wsl_list, icon: list}
-              - {op: wsl_list_online, icon: cloud}
-          - {op: wsl_install_distro, block: "Install", block_ru: "Установка", icon: download, tone: run}
-          - {op: wsl_install_from_file, block: "From an image file", block_ru: "Из файла образа", icon: file-down, tone: run}
-
-      - id: setup
-        title: "SETUP"
-        title_ru: "НАСТРОЙКА"
-        about: "Inside a distribution: packages, the account, developer packages, the shell"
-        about_ru: "Внутри дистрибутива: пакеты, учётка, пакеты разработчика, оболочка"
-        icon: settings-2
-        cards:
-          - {op: wsl_linux_apt_update, block: "Packages", block_ru: "Пакеты", icon: refresh-cw, tone: run}
-          - {op: wsl_linux_account, block: "Account", block_ru: "Учётка", icon: user, tone: run}
-          - {op: wsl_linux_dev_packages, block: "Developer packages", block_ru: "Dev-пакеты", icon: package, tone: run}
-          - {op: wsl_micro_baseline, block: "Shell", block_ru: "Оболочка", icon: file-code}
-          - {op: wsl_mc_skin, block: "Shell", block_ru: "Оболочка", icon: palette}
-          - {op: wsl_neovim_base, block: "Shell", block_ru: "Оболочка", icon: code}
-
-      - id: distro
-        title: "DISTRIBUTION"
-        title_ru: "ДИСТРИБУТИВ"
-        about: "A distribution: stop it, copy, clone, move, restore, register, delete"
-        about_ru: "Дистрибутив: остановить, копия, клон, перенос, восстановление, регистрация, удаление"
-        icon: hard-drive
-        cards:
-          - {op: wsl_terminate, block: "Work", block_ru: "Работа", icon: square}
-          - {op: wsl_backup, block: "Copy", block_ru: "Копия", icon: archive, tone: run}
-          - {op: wsl_clone, block: "Clone and move", block_ru: "Клон и перенос", icon: copy}
-          - {op: wsl_move, block: "Clone and move", block_ru: "Клон и перенос", icon: move, tone: burn}
-          - {op: wsl_import_in_place, block: "Restore", block_ru: "Восстановление", icon: hard-drive-download}
-          - {op: wsl_restore_from_backup, block: "Restore", block_ru: "Восстановление", icon: rotate-ccw, tone: run}
-          - {op: wsl_register_all_vhdx, block: "Restore", block_ru: "Восстановление", icon: layers}
-          - {op: wsl_delete, block: "Delete", block_ru: "Удаление", icon: trash-2, tone: burn}
-
-      - id: ubuntu
-        title: "UBUNTU"
-        title_ru: "UBUNTU"
-        about: "Ubuntu Dev Installer Kit: Ubuntu on a disk of its own beside Windows"
-        about_ru: "Ubuntu Dev Installer Kit: Ubuntu на свой диск рядом с Windows"
-        icon: disc
-        cards:
-          - op: ubuntu_dev_open_folder
-            block: "Ubuntu Dev Installer Kit"
-            block_ru: "Ubuntu Dev Installer Kit"
-            icon: folder-open
-            guests:
-              - {op: ubuntu_dev_open_readme_ru, icon: book-open}
-              - {op: ubuntu_dev_open_btrfs_guide, icon: book}
-              - {op: ubuntu_dev_open_installer_script, icon: file-code}
-              - {op: ubuntu_dev_open_nvme_prep_script, icon: file-code}
-              - {op: ubuntu_dev_open_packages, icon: list}
-
-      - id: hyperv
-        title: "HYPER-V"
-        title_ru: "HYPER-V"
-        about: "The mode of the hypervisor, Hyper-V and Windows Sandbox; they change after a restart"
-        about_ru: "Режим гипервизора, Hyper-V и Windows Sandbox; меняются после перезагрузки"
-        icon: server
-        state: true
-        cards:
-          - op: virt_status
-            block: "State"
-            block_ru: "Состояние"
-            icon: scan-search
-            guests:
-              - {op: virt_optimization_status, icon: gauge}
-          - switch: hypervisor
-            block: "Hypervisor mode"
-            block_ru: "Режим гипервизора"
-            icon: server
-            options:
-              - {op: virt_mode_hyperv, is: hyperv, title: "HYPER-V / WSL2", title_ru: "HYPER-V / WSL2", icon: server}
-              - {op: virt_mode_thirdparty, is: thirdparty, title: "THIRD-PARTY VM", title_ru: "СТОРОННИЕ VM", icon: box}
-              - {op: virt_mode_coexist, is: coexist, title: "COEXISTENCE (WHP)", title_ru: "СОСУЩЕСТВОВАНИЕ (WHP)", icon: combine}
-          - switch: hyperv_feature
-            block: "Windows components"
-            block_ru: "Компоненты Windows"
-            title: "Hyper-V"
-            title_ru: "Hyper-V"
-            icon: server
-            options:
-              - {op: virt_hyperv_enable, is: "on", title: "ON", title_ru: "ВКЛ", icon: toggle-right}
-              - {op: virt_hyperv_disable, is: "off", title: "OFF", title_ru: "ВЫКЛ", icon: toggle-left}
-          - switch: sandbox_feature
-            block: "Windows components"
-            block_ru: "Компоненты Windows"
-            title: "Windows Sandbox"
-            title_ru: "Windows Sandbox"
-            icon: box
-            options:
-              - {op: virt_sandbox_enable, is: "on", title: "ON", title_ru: "ВКЛ", icon: toggle-right}
-              - {op: virt_sandbox_disable, is: "off", title: "OFF", title_ru: "ВЫКЛ", icon: toggle-left}
-
   - id: drivers
     title: "DRIVERS"
     title_ru: "ДРАЙВЕРЫ"
@@ -473,8 +352,8 @@ sections:
   - id: transfer
     title: "EXPORT & IMPORT"
     title_ru: "ЭКСПОРТ И ИМПОРТ"
-    about: "Keys, certificates, access, fonts, bookmarks, AI CLI"
-    about_ru: "Ключи, сертификаты, доступы, шрифты, закладки, AI CLI"
+    about: "Keys, certificates, access, fonts and bookmarks"
+    about_ru: "Ключи, сертификаты, доступы, шрифты и закладки"
     icon: arrow-left-right
     pages:
       - id: bundle
@@ -604,31 +483,6 @@ sections:
               - {op: browser_bookmarks_clear_favicons, icon: eraser}
               - {op: browser_bookmarks_open_local_backup, icon: folder-open}
 
-      - id: ai
-        title: "AI"
-        title_ru: "AI"
-        about: "Claude, Codex, Grok: local chats and data, selective backup and restore; Desktop profile status"
-        about_ru: "Claude, Codex, Grok: локальные чаты и данные, выборочный перенос; состояние Desktop-профилей"
-        icon: bot
-        cards:
-          - pick: ai_transfer
-            view: tabs
-            block: "AI transfer"
-            block_ru: "Перенос AI"
-            tone: run
-            options:
-              - {op: ai_backup_export, title: "EXPORT", title_ru: "ЭКСПОРТ", icon: upload}
-              - {op: ai_backup_import, title: "IMPORT", title_ru: "ИМПОРТ", icon: download}
-            guests:
-              - {op: ai_backup_inventory, icon: scan}
-              - {op: ai_backup_open, icon: folder-open}
-          - {op: ai_backup_rollback, when_picked: ai_backup_import, block: "Import recovery", block_ru: "Откат импорта", icon: undo-2}
-          - op: ai_backup_merge
-            when_picked: ai_backup_import
-            block: "Memory"
-            block_ru: "Память"
-            icon: merge
-
   - id: system
     title: "SYSTEM"
     title_ru: "СИСТЕМА"
@@ -693,19 +547,10 @@ sections:
       - id: cleanup
         title: "CLEANUP"
         title_ru: "ОЧИСТКА"
-        about: "Codex, caches, Python: an audit first, then what is removed"
-        about_ru: "Codex, кэши, Python: сначала замер, затем удаление"
+        about: "Inspect Windows caches and Python before cleanup"
+        about_ru: "Проверка кэшей Windows и Python перед очисткой"
         icon: eraser
         cards:
-          - op: codex_nuke_audit
-            block: "Codex"
-            block_ru: "Codex"
-            icon: scan-search
-            guests:
-              - {op: codex_nuke_dryrun, icon: flask-conical}
-              - {op: codex_nuke_session_reset, icon: rotate-ccw}
-              - {op: codex_nuke_keep_cli_state, icon: trash-2, tone: burn}
-              - {op: codex_nuke_full, icon: trash-2, tone: burn}
           - op: cache_cleaner_audit
             block: "Caches"
             block_ru: "Кэши"
@@ -737,13 +582,11 @@ sections:
           - {op: open_tool_folder, block: "Folders of the tools", block_ru: "Папки утилит", icon: folder-open, tone: run}
           - {op: ripgrep_status, block: "ripgrep", block_ru: "ripgrep", icon: search}
 
-# What a person picks about the machine once: the adapters, the Wi-Fi profile, the distribution.
+# What a person picks about the machine once: the adapters, the Wi-Fi profile.
 shared:
   - lan_adapter
   - wifi_adapter
   - wifi_profile
-  - wsl_name
-  - linux_username
 
 # The operations of the working folders of the program: beside the rows SOURCE and TARGET. They work
 # on input and output of the program itself, whatever folders the rows show.

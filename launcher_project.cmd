@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion
 
-title Audion DevOps Tools - Project Launcher
+title Audion System Manager - Project Launcher
 
 set "BASE_DIR=%~dp0"
 if "%BASE_DIR:~-1%"=="\" set "BASE_DIR=%BASE_DIR:~0,-1%"
@@ -14,7 +14,7 @@ set "INSTALL_DIR=%BASE_DIR%\install"
 :MAIN
 cls
 echo ======================================================================
-echo   AUDION DEVOPS TOOLS - PROJECT LAUNCHER
+echo   AUDION SYSTEM MANAGER - PROJECT LAUNCHER
 echo ======================================================================
 echo Root: %BASE_DIR%
 echo.
@@ -22,30 +22,26 @@ echo [1] Launch the window
 echo [2] Environment doctor
 echo [3] Window self-test
 echo [4] Project builder
-echo [6] WSL Toolkit launcher
 echo [7] Bitrix hosts launcher
 echo [8] Default Apps Guard launcher
 echo [9] Hardware / driver guard launcher
 echo [A] Open project root
 echo [B] Open docs
 echo [C] Open logs
-echo [D] Codex Nuke launcher
 echo [E] Python Nuke launcher
 echo [F] Association Defense launcher
 echo [0] Exit
 echo.
-choice /C 12346789ABCDEF0 /N /M "Select: "
-if errorlevel 15 exit /b 0
-if errorlevel 14 goto ASSOCIATION_DEFENSE_MENU
-if errorlevel 13 goto PYTHON_NUKE_MENU
-if errorlevel 12 goto CODEX_NUKE_MENU
-if errorlevel 11 goto OPEN_LOGS
-if errorlevel 10 goto OPEN_DOCS
-if errorlevel 9 goto OPEN_ROOT
-if errorlevel 8 goto HARDWARE_MENU
-if errorlevel 7 goto DEFAULT_APPS_MENU
-if errorlevel 6 goto BITRIX_MENU
-if errorlevel 5 goto WSL_MENU
+choice /C 1234789ABCEF0 /N /M "Select: "
+if errorlevel 13 exit /b 0
+if errorlevel 12 goto ASSOCIATION_DEFENSE_MENU
+if errorlevel 11 goto PYTHON_NUKE_MENU
+if errorlevel 10 goto OPEN_LOGS
+if errorlevel 9 goto OPEN_DOCS
+if errorlevel 8 goto OPEN_ROOT
+if errorlevel 7 goto HARDWARE_MENU
+if errorlevel 6 goto DEFAULT_APPS_MENU
+if errorlevel 5 goto BITRIX_MENU
 if errorlevel 4 goto BUILDER
 if errorlevel 3 goto WINDOW_CHECK
 if errorlevel 2 goto DOCTOR
@@ -112,10 +108,6 @@ goto MAIN
 call "%BASE_DIR%\cli\launcher_hardware.cmd"
 goto MAIN
 
-:WSL_MENU
-call "%BASE_DIR%\cli\launcher_wsl.cmd"
-goto MAIN
-
 :BITRIX_MENU
 call "%BASE_DIR%\cli\launcher_bitrix.cmd"
 goto MAIN
@@ -126,10 +118,6 @@ goto MAIN
 
 :ASSOCIATION_DEFENSE_MENU
 call "%BASE_DIR%\cli\launcher_association_defense.cmd"
-goto MAIN
-
-:CODEX_NUKE_MENU
-call "%BASE_DIR%\cli\launcher_codex_nuke.cmd"
 goto MAIN
 
 :PYTHON_NUKE_MENU
