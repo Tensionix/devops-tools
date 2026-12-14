@@ -8,14 +8,15 @@
   <a href="https://github.com/Tensionix/devops-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/devops-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.0.0** · 2026-12-04 · 113.4 MB
+**Version 4.1.0** · 2026-12-14 · 114.6 MB
 
-- [Direct download](https://audion.dev/get/devops-tools/3.0.0/Audion_System_Manager_v3.0.0_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/devops-tools/4.1.0/Audion_System_Manager_v4.1.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/devops-tools) — every version and how to install
+- [GitHub release](https://github.com/Tensionix/devops-tools/releases/tag/v4.1.0)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: c5f6fb4e28c67cfb17066fb3f5e4997572f9cf0cc360edd13b1e7b8656c4e115`
+`SHA-256: b64cbb7029c0dc579c9819db7442864106105722ce8a987f206a2790ca00f7f7`
 
 ---
 
