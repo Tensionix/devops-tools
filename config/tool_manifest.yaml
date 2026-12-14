@@ -4490,8 +4490,6 @@ operation_groups:
                 label: "ripgrep"
               - value: "tools/network_cleaner"
                 label: "tools/network_cleaner"
-              - value: "tools/python_nuke"
-                label: "tools/python_nuke"
               - value: "tools/driver_firmware_audit"
                 label: "tools/driver_firmware_audit"
               - value: "tools/ssh_keykit"
@@ -4624,74 +4622,6 @@ operation_groups:
             risk_level: "user_write"
             parameters:
               mode: "ChromeUndo"
-      - id: runtime_python_nuke
-        title: "Python Nuke"
-        title_ru: "Очистка Python"
-        description: "Integrated Windows Python cleanup tool."
-        description_ru: "Встроенный инструмент очистки Python в Windows."
-        children:
-          - id: python_nuke_audit
-            title: "Python Nuke audit"
-            title_ru: "Аудит Python"
-            action_group: "Python cleanup ladder"
-            action_group_ru: "Python: audit / dry-run / nuke"
-            action_group_tone: "neutral"
-            action_tone: "friendly"
-            description: "Read-only scan of Python installs, launchers, caches, env vars and PATH entries."
-            description_ru: "Проверить Python installs, launchers, caches, переменные среды и PATH entries без изменений."
-            service: "system_core.services.devops_tools:integrated_nuke_tool"
-            kind: "safe"
-            risk_level: "readonly"
-            parameters:
-              tool: "python"
-              mode: "Audit"
-          - id: python_nuke_dryrun
-            title: "Python Nuke dry run"
-            title_ru: "Симуляция очистки Python"
-            action_group: "Python cleanup ladder"
-            action_group_ru: "Python: audit / dry-run / nuke"
-            action_group_tone: "neutral"
-            action_tone: "friendly"
-            description: "Simulate Python Nuke without changing the system."
-            description_ru: "Показать план очистки Python без изменений системы."
-            service: "system_core.services.devops_tools:integrated_nuke_tool"
-            kind: "safe"
-            risk_level: "readonly"
-            parameters:
-              tool: "python"
-              mode: "DryRun"
-          - id: python_nuke_full
-            title: "Python NUKE full"
-            title_ru: "Полная очистка Python"
-            action_group: "Python cleanup ladder"
-            action_group_ru: "Python: audit / dry-run / nuke"
-            action_group_tone: "neutral"
-            action_tone: "danger"
-            description: "Remove common Python installs, launchers, pip cache, env vars and PATH entries."
-            description_ru: "Удалить распространённые Python installs, launchers, pip cache, переменные среды и PATH entries. Сначала используй аудит/dry-run и проверь, какие installs попали в scope."
-            service: "system_core.services.devops_tools:integrated_nuke_tool"
-            kind: "dangerous"
-            risk_level: "destructive"
-            parameters:
-              tool: "python"
-              mode: "Nuke"
-          - id: python_nuke_keep_winget
-            title: "Python NUKE, keep winget"
-            title_ru: "Очистка Python без удаления через winget"
-            action_group: "Python cleanup ladder"
-            action_group_ru: "Python: audit / dry-run / nuke"
-            action_group_tone: "neutral"
-            action_tone: "danger"
-            description: "Run Python Nuke but skip the winget uninstall pass."
-            description_ru: "Запустить очистку Python, но пропустить winget uninstall pass. Всё равно чистит launchers/cache/env/PATH в выбранном scope; сначала используй аудит/dry-run."
-            service: "system_core.services.devops_tools:integrated_nuke_tool"
-            kind: "dangerous"
-            risk_level: "destructive"
-            parameters:
-              tool: "python"
-              mode: "Nuke"
-              KeepWinget: true
-
       - id: cleanup_workspace
         title: "Clear workspace"
         title_ru: "Очистить рабочую папку"

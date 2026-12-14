@@ -27,32 +27,53 @@ public sealed class EvenRow : Panel
 
     protected override Size MeasureOverride(Size availableSize)
     {
-        double wanted = 0, height = 0;
-        int shown = 0;
         foreach (var child in Children)
-        {
-            if (!child.IsVisible) continue;
-            child.Measure(new Size(double.PositiveInfinity, availableSize.Height));
-            wanted += child.DesiredSize.Width;
-            height = Math.Max(height, child.DesiredSize.Height);
-            shown++;
-        }
-        wanted += Spacing * Math.Max(0, shown - 1);
-        return new Size(double.IsInfinity(availableSize.Width) ? wanted : availableSize.Width, height);
+            if (child.IsVisible) child.Measure(new Size(availableSize.Width, double.PositiveInfinity));
+        return LayoutRows(availableSize.Width, arrange: false);
     }
 
     protected override Size ArrangeOverride(Size finalSize)
     {
-        var shown = Children.Where(child => child.IsVisible).ToList();
-        if (shown.Count == 0) return finalSize;
-        var widths = Shares(shown.Select(child => child.DesiredSize.Width).ToArray(), finalSize.Width - Spacing * (shown.Count - 1));
-        double left = 0;
-        for (int i = 0; i < shown.Count; i++)
-        {
-            shown[i].Arrange(new Rect(left, 0, widths[i], finalSize.Height));
-            left += widths[i] + Spacing;
-        }
+        LayoutRows(finalSize.Width, arrange: true);
         return finalSize;
+    }
+
+    // Fit complete tabs on each line. Measure and arrange must agree on line breaks.
+    Size LayoutRows(double width, bool arrange)
+    {
+        var shown = Children.Where(child => child.IsVisible).ToArray();
+        var wants = shown.Select(child => Math.Min(width, child.DesiredSize.Width)).ToArray();
+        double top = 0, widest = 0;
+        for (int first = 0; first < shown.Length;)
+        {
+            int end = RowEnd(wants, first, width, Spacing);
+            double height = 0;
+            for (int i = first; i < end; i++) height = Math.Max(height, shown[i].DesiredSize.Height);
+            if (first > 0) top += Spacing;
+            double gaps = Spacing * (end - first - 1);
+            if (arrange)
+            {
+                var widths = Shares(wants[first..end], width - gaps);
+                double left = 0;
+                for (int i = first; i < end; i++)
+                {
+                    shown[i].Arrange(new Rect(left, top, widths[i - first], height));
+                    left += widths[i - first] + Spacing;
+                }
+            }
+            else widest = Math.Max(widest, wants[first..end].Sum() + gaps);
+            top += height;
+            first = end;
+        }
+        return new Size(double.IsInfinity(width) ? widest : width, top);
+    }
+
+    internal static int RowEnd(double[] widths, int first, double room, double gap)
+    {
+        int end = first + 1;
+        double used = widths[first];
+        while (end < widths.Length && used + gap + widths[end] <= room) used += gap + widths[end++];
+        return end;
     }
 
     /// <summary>

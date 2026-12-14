@@ -28,14 +28,12 @@ echo [9] Hardware / driver guard launcher
 echo [A] Open project root
 echo [B] Open docs
 echo [C] Open logs
-echo [E] Python Nuke launcher
 echo [F] Association Defense launcher
 echo [0] Exit
 echo.
-choice /C 1234789ABCEF0 /N /M "Select: "
-if errorlevel 13 exit /b 0
-if errorlevel 12 goto ASSOCIATION_DEFENSE_MENU
-if errorlevel 11 goto PYTHON_NUKE_MENU
+choice /C 1234789ABCF0 /N /M "Select: "
+if errorlevel 12 exit /b 0
+if errorlevel 11 goto ASSOCIATION_DEFENSE_MENU
 if errorlevel 10 goto OPEN_LOGS
 if errorlevel 9 goto OPEN_DOCS
 if errorlevel 8 goto OPEN_ROOT
@@ -120,9 +118,6 @@ goto MAIN
 call "%BASE_DIR%\cli\launcher_association_defense.cmd"
 goto MAIN
 
-:PYTHON_NUKE_MENU
-call "%BASE_DIR%\cli\launcher_python_nuke.cmd"
-goto MAIN
 
 :RUN_PY
 call :RESOLVE_PYTHON || exit /b 1

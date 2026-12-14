@@ -80,6 +80,8 @@ project flags rather than hidden yes/no prompts.
 
 ## Reading the Window
 
+**Window size.** Each launch starts at the minimum size of **1280 × 720**. Use **Settings → Window size** to switch to **1600 × 900** or back. You can also drag the window edges to resize it. Sizes are in logical pixels and exclude the frame. On smaller screens the window fits the available desktop, allowing for Windows scaling and the taskbar. Below 800 logical pixels in height, hover over a section for its description. Tabs wrap when the form becomes too narrow for a single row.
+
 The header has five sections. NETWORK, DRIVERS,
 DEFAULT APPS, EXPORT & IMPORT, SYSTEM. Under a section stand a line on what it
 holds and the row of its pages. A page is cards of operations; the cards of one
@@ -142,7 +144,7 @@ back from. It is not a cache or scratch space: network snapshots, registry
 branches, driver store exports, browser bookmarks before and after, certificates,
 SSH material, virtualisation and `hosts` backups.
 
-Use Audion Dev Manager for WSL, virtual machine modes and AI profile transfer.
+Use Audion Dev Manager for Python management, WSL, virtual machine modes and AI profile transfer.
 
 ## The Sections
 
@@ -203,10 +205,9 @@ cli\launcher_bitrix.cmd
 cli\launcher_default_apps.cmd
 cli\launcher_association_defense.cmd
 cli\launcher_hardware.cmd
-cli\launcher_python_nuke.cmd
 ```
 
-The first ones go through the same manifest and service layer as the window. Python cleanup requests elevation and confirmation.
+The menus and the window share a manifest and services.
 
 ### Operations from the command line
 

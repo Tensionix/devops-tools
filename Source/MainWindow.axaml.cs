@@ -48,11 +48,11 @@ public partial class MainWindow : Window
         Lang.Set(_settings.LanguageInUse);
         if (Application.Current is { } app) app.RequestedThemeVariant = App.Variant(_settings.Look);
         InitializeComponent();
-        if (_settings.Width >= MinWidth && _settings.Height >= MinHeight)
-        {
-            Width = _settings.Width;
-            Height = _settings.Height;
-        }
+        InitWindowSize();
+        Zones.ColumnDefinitions[2].MinWidth = 420;
+        Zones.ColumnDefinitions[0].MinWidth = 560;
+        Zones.SizeChanged += (_, e) => LimitTerminal(e.NewSize.Width);
+        SizeChanged += (_, e) => SectionRow.Classes.Set("compact", e.NewSize.Height < 800);
         Classes.Set("vault", _settings.Look == "vault");
         App.SetFonts(_settings.UiFont, _settings.LogFont);
         App.SetSizes(_settings.UiShift, _settings.LogSize);
@@ -101,7 +101,7 @@ public partial class MainWindow : Window
         {
             await StartUp();
 #if DEBUG
-            // AUDION_SHOT_HEIGHT: a pass may ask for a taller window - a long page in one picture. Off the screen it may be any height.
+            if (Program.ShotFolder.Length > 0 && double.TryParse(Environment.GetEnvironmentVariable("AUDION_SHOT_WIDTH"), out var wide) && wide > 800) Width = wide;
             if (Program.ShotFolder.Length > 0 && double.TryParse(Environment.GetEnvironmentVariable("AUDION_SHOT_HEIGHT"), out var tall) && tall > 400) Height = tall;
             if (Program.ShotFolder.Length > 0) await TakeShots(Program.ShotFolder);
 #endif
@@ -369,7 +369,7 @@ public partial class MainWindow : Window
             var face = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { head } };
             // A line that does not fit - a larger font of SETTINGS, a narrow window - ends in an ellipsis, not at the rim.
             if (section.Line.Length > 0) face.Children.Add(new TextBlock { Classes = { "hint" }, Text = section.Line, TextTrimming = TextTrimming.CharacterEllipsis });
-            var tab = new ToggleButton { Classes = { "switch", "section" }, Tag = section.Id, Content = face, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 46 };
+            var tab = new ToggleButton { Classes = { "switch", "section" }, Tag = section.Id, Content = face, HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0) };
             Avalonia.Automation.AutomationProperties.SetAutomationId(tab, "section_" + section.Id);
             ToolTip.SetTip(tab, section.Name + "\n" + section.Line);
             tab.Click += (_, _) => SelectSection(section);
@@ -397,7 +397,8 @@ public partial class MainWindow : Window
             var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, HorizontalAlignment = HorizontalAlignment.Center };
             if (Icons.Glyph(page.Icon) is not null) face.Children.Add(Icons.Sign(page.Icon));
             face.Children.Add(new TextBlock { Classes = { "sectionname" }, Text = Upper(page.Name), TextTrimming = TextTrimming.CharacterEllipsis });
-            var tab = new ToggleButton { Classes = { "switch", "section" }, Tag = page.Id, Content = face, HorizontalAlignment = HorizontalAlignment.Stretch };
+            var tab = new ToggleButton { Classes = { "switch", "section" }, Tag = page.Id, Content = face,
+                Margin = new Thickness(0), Padding = new Thickness(6, 3), HorizontalAlignment = HorizontalAlignment.Stretch };
             Avalonia.Automation.AutomationProperties.SetAutomationId(tab, $"page_{section.Id}_{page.Id}");
             // A page that says what it is for says it here; the name alone would repeat the button.
             if (page.Line.Length > 0) ToolTip.SetTip(tab, page.Name + "\n" + page.Line);
@@ -827,6 +828,14 @@ public partial class MainWindow : Window
         catch (Exception ex) { SetStatus(Lang.F("Буфер обмена не принял текст: {0}", ex.Message)); }
     }
 
+    // A wide terminal chosen by dragging must leave room for the form after shrinking.
+    void LimitTerminal(double width)
+    {
+        var terminal = Zones.ColumnDefinitions[2];
+        terminal.MaxWidth = _wide || width <= 0 ? double.PositiveInfinity
+            : Math.Max(terminal.MinWidth, width - Zones.ColumnDefinitions[0].MinWidth - 9);
+    }
+
     bool _wide;
 
     /// <summary>The terminal over the whole window - the cards step aside - and back.</summary>
@@ -836,19 +845,12 @@ public partial class MainWindow : Window
         if (LeftZone.Parent is Grid zones)
         {
             LeftZone.IsVisible = !_wide;
+            zones.ColumnDefinitions[0].MinWidth = _wide ? 0 : 560;
             zones.ColumnDefinitions[0].Width = _wide ? new GridLength(0) : GridLength.Star;
             zones.ColumnDefinitions[2].Width = _wide ? GridLength.Star : new GridLength(560);
+            LimitTerminal(zones.Bounds.Width);
         }
         if (WideLogButton.Content is Avalonia.Controls.Shapes.Path sign) sign.Data = Icons.Glyph(_wide ? "minimize-2" : "maximize-2");
     }
 
-    // ------------------------------------------------------------ the end of the window
-
-    void SaveWindow()
-    {
-        if (WindowState != WindowState.Normal) return;
-        _settings.Width = Width;
-        _settings.Height = Height;
-        _settings.Save();
-    }
 }

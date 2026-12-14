@@ -33,5 +33,16 @@ def test_system_manager_exposes_windows_operations() -> None:
     assert [section["id"] for section in layout["sections"]] == ["network", "drivers", "defaults", "transfer", "system"]
     transfer = next(section for section in layout["sections"] if section["id"] == "transfer")
     assert "ai" not in {page["id"] for page in transfer["pages"]}
-    assert not any(node.id.startswith(("wsl_", "virtualization_", "ai_backup", "codex_nuke"))
+    assert not any(node.id.startswith(("wsl_", "virtualization_", "ai_backup", "codex_nuke", "python_nuke"))
                    for node in operation_model.all_nodes(manifest))
+
+
+def test_developer_operations_are_not_shipped() -> None:
+    from system_core.services import devops_tools
+    for name in ("integrated_nuke_tool", "python_nuke", "ai_backup", "ai_backup_live_chat_options"):
+        assert not hasattr(devops_tools, name)
+    for path in ("tools/codex_nuke", "tools/python_nuke", "tools/ai_backup",
+                 "cli/launcher_codex_nuke.cmd", "cli/launcher_python_nuke.cmd",
+                 "system_core/core/ai_form.py", "system_core/services/ai_transfer.py",
+                 "system_core/services/ai_native.py", "system_core/services/ai_catalog.py"):
+        assert not (ROOT / path).exists()

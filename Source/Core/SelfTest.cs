@@ -54,6 +54,7 @@ public static class SelfTest
         foreach (var check in new (string Name, Action<Report> Body)[]
         {
             ("version", Number),
+            ("window size", WindowSizes),
             ("rights", Rights),
             ("describe", Describe),
             ("sections", Sections),
@@ -78,6 +79,26 @@ public static class SelfTest
             }
             catch { }
         return report.Failed.Count == 0;
+    }
+
+    static void WindowSizes(Report report)
+    {
+        var tabs = new double[] { 95, 62, 118, 88, 160, 100 };
+        report.Check("window: wrap the last tab before the terminal, keep all six on a wide row",
+            Views.EvenRow.RowEnd(tabs, 0, 620, 6) == 5 && Views.EvenRow.RowEnd(tabs, 5, 620, 6) == 6
+            && Views.EvenRow.RowEnd(tabs, 0, 700, 6) == 6);
+        var frame = new Avalonia.Size(16, 40);
+        var fullHd = MainWindow.AvailableSize(new Avalonia.PixelSize(1920, 1008), 1.5, frame);
+        var uhd = MainWindow.AvailableSize(new Avalonia.PixelSize(3840, 2088), 1.5, frame);
+        report.Check("window: startup and minimum on a roomy desktop",
+            MainWindow.FitSize(default, uhd) == new Avalonia.Size(1280, 720));
+        report.Check("window: work size at 150% on 4K",
+            MainWindow.FitSize(MainWindow.WorkSize, uhd) == new Avalonia.Size(1600, 900));
+        report.Check("window: both sizes respect taskbar, frame and margins on Full HD at 150%",
+            fullHd == new Avalonia.Size(1248, 616) && MainWindow.FitSize(MainWindow.StartSize, fullHd) == fullHd
+            && MainWindow.FitSize(MainWindow.WorkSize, fullHd) == fullHd);
+        report.Check("window: custom sizes above the work preset stay available",
+            MainWindow.FitSize(new Avalonia.Size(1800, 1000), uhd) == new Avalonia.Size(1800, 1000));
     }
 
     static void Number(Report report)

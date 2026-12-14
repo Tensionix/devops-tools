@@ -81,7 +81,6 @@ public sealed class Form
 
     /// <summary>What a list was searched for, by the id of its field: a page built again keeps the search.</summary>
     readonly Dictionary<string, string> _queries = new();
-    readonly Dictionary<string, string> _aiSources = new();
     /// <summary>What shows and hides the cards of each list of the build in hand.</summary>
     readonly List<Action> _sifters = new();
     string _pageQuery = "";
@@ -451,10 +450,6 @@ public sealed class Form
         "target" => Lang.T("Назначение"),
         "browsers" => Lang.T("Браузеры"),
         "versions" => Lang.T("Версии"),
-        "ai_sources" => Lang.T("Локальные источники"),
-        "ai_bundle" => Lang.T("Содержимое бэкапа"),
-        "ai_filters" => Lang.T("Фильтры чатов"),
-        "ai_data" => Lang.T("Остальные данные"),
         // A block with no name of its own in the manifest needs no heading: its fields say what they are.
         // "now" - what the machine holds now, over the choice of what to do (the badges of Edge).
         "parameters" or "now" or "" => "",
@@ -967,7 +962,6 @@ public sealed class Form
     Control Ticks(Node node, Field field, List<Option> options, Control? note, int perRow)
     {
         var column = new StackPanel();
-        bool chats = field.Display == "ai_chats";
         // A long name wraps, and the count with ALL and NONE goes under it: on one line it pushed them past the rim.
         var title = new TextBlock { Classes = { "blockname" }, Text = field.Name, TextWrapping = TextWrapping.Wrap };
         if (field.Tip.Length > 0) ToolTip.SetTip(title, field.Tip);
@@ -1117,8 +1111,7 @@ public sealed class Form
         var ticks = new List<(ToggleButton Tick, string Key)>();
         // A heading opens a block of its own - the drivers of one kind, the builds of one generation
         // (the owner: "the kinds of devices are set apart as blocks"); cards before any heading stand in the list itself.
-        var items = chats ? new StackPanel() : column;
-        if (chats) column.Children.Add(new ScrollViewer { Content = items, MaxHeight = 420, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        var items = column;
         Panel into = items;
         Grid? grid = null;
         Border? under = null;
@@ -1213,12 +1206,6 @@ public sealed class Form
         // The search: of this list, when its field asks for one, and of the whole page. A card is
         // in sight when it holds every word of both; a heading - while a card under it is. Nothing
         // is built again, and no tick changes: the value is every tick, in sight or not.
-        var noMatches = new TextBlock { Classes = { "note" }, Text = Lang.T("По запросу ничего не найдено. Измените или сбросьте поиск."), TextWrapping = TextWrapping.Wrap, IsVisible = false };
-        if (chats)
-        {
-            Avalonia.Automation.AutomationProperties.SetAutomationId(noMatches, "empty_" + field.Id);
-            items.Children.Add(noMatches);
-        }
         void Sift()
         {
             var (own, whole) = (Search.Words(_queries.GetValueOrDefault(field.Id, "")), Search.Words(_pageQuery));
@@ -1233,7 +1220,6 @@ public sealed class Form
                 if (heading is not null) alive.Add(heading);
             }
             foreach (var one in blocks) one.IsVisible = alive.Contains(one);
-            noMatches.IsVisible = chats && !any;
             stacked = null;
             Dress();
             // While the page is searched, a list with nothing to show steps aside; its own search never hides it - the box is in its head.
@@ -1260,7 +1246,7 @@ public sealed class Form
             ? Lang.F("выбрано всего: {0}; в списке: {1}", _values.Picked(field).Count, ticks.Count)
             : Lang.F("{0} из {1}", _values.Picked(field).Count(key => ticks.Any(item => item.Key == key)), ticks.Count));
         head.Children.Add(count);
-        if (ticks.Count > 3 || field.Display == "ai_chats")
+        if (ticks.Count > 3)
         {
             Button Mini(string word, string tip, bool on)
             {
@@ -1289,13 +1275,6 @@ public sealed class Form
                 Classes = { "masks" }, Width = 190, Height = 22, MinHeight = 22, Padding = new Thickness(7, 0), VerticalContentAlignment = VerticalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center, PlaceholderText = Lang.T("поиск по списку"), Text = _queries.GetValueOrDefault(field.Id, ""),
             };
-            if (chats)
-            {
-                search.Width = double.NaN;
-                search.Height = search.MinHeight = 30;
-                search.HorizontalAlignment = HorizontalAlignment.Stretch;
-                search.PlaceholderText = Lang.T("Поиск чатов: название, проект или ID");
-            }
             PixelGrid.Field(search);
             Avalonia.Automation.AutomationProperties.SetAutomationId(search, "search_" + field.Id);
             ToolTip.SetTip(search, Lang.T("Показать карточки, в названии которых есть каждое набранное слово. Отметки спрятанных карточек остаются."));
@@ -1304,16 +1283,7 @@ public sealed class Form
                 _queries[field.Id] = search.Text ?? "";
                 Sift();
             };
-            if (chats)
-            {
-                var clear = new Button { Classes = { "small" }, Content = Lang.T("СБРОСИТЬ ПОИСК"), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-                Avalonia.Automation.AutomationProperties.SetAutomationId(clear, "clear_search_" + field.Id);
-                clear.Click += (_, _) => search.Text = "";
-                var searchRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 0, 0, 8), Children = { search, clear } };
-                Grid.SetColumn(clear, 1);
-                column.Children.Insert(1, searchRow);
-            }
-            else head.Children.Add(search);
+            head.Children.Add(search);
         }
         return block;
     }
@@ -1706,16 +1676,6 @@ public sealed class Form
     (List<Option> Options, Control? Note) OptionsOf(Node node, Field field)
     {
         if (!field.Dynamic) return (field.GroupBlocks ? Headed(field.Options) : field.Options, null);
-        if (node.Id == "ai_backup_import" && field.Display == "ai_chats")
-        {
-            var source = Folders?.Invoke().Source ?? "";
-            if (_aiSources.TryGetValue(field.Id, out var previous) && previous != source)
-            {
-                _values.Choose(field, "");
-                _values.Fix("ai_import__ai_plan_token", "");
-            }
-            _aiSources[field.Id] = source;
-        }
         var key = ListKey(node, field);
         if (_lists.TryGet(key, out var known))
         {

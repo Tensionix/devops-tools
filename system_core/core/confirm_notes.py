@@ -185,16 +185,6 @@ def dangerous_operation_notes(operation: Operation, language: str) -> list[str]:
             "Будет изменён файл Windows hosts; DNS-резолвинг для выбранных имён может поменяться сразу.",
             "The Windows hosts file will be changed; DNS resolution for selected names may change immediately.",
         )
-    if "python_nuke" in op_id:
-        add(
-            "Будут удаляться Python installs/launchers/cache и PATH-записи; часть Python-инструментов перестанет запускаться.",
-            "Python installs/launchers/cache and PATH entries will be removed; some Python tools may stop launching.",
-        )
-    if "codex_nuke" in op_id:
-        add(
-            "Codex Desktop, sandbox-пользователи, firewall rules, cache/state и registry-артефакты могут быть удалены; для CLI state выбирай вариант keep CLI state.",
-            "Codex Desktop, sandbox users, firewall rules, cache/state, and registry artifacts may be removed; choose keep CLI state to preserve CLI state.",
-        )
     if "cleanup_input_output" in op_id:
         add(
             "Содержимое управляемых папок input и output будет удалено; сами папки останутся.",

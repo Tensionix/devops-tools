@@ -547,8 +547,8 @@ sections:
       - id: cleanup
         title: "CLEANUP"
         title_ru: "ОЧИСТКА"
-        about: "Inspect Windows caches and Python before cleanup"
-        about_ru: "Проверка кэшей Windows и Python перед очисткой"
+        about: "Inspect Windows caches before cleanup"
+        about_ru: "Проверка кэшей Windows перед очисткой"
         icon: eraser
         cards:
           - op: cache_cleaner_audit
@@ -562,14 +562,6 @@ sections:
               - {op: cache_cleaner_adobe, icon: clapperboard}
               - {op: cache_cleaner_chrome_model, icon: brain}
               - {op: cache_cleaner_chrome_undo, icon: undo-2}
-          - op: python_nuke_audit
-            block: "Python"
-            block_ru: "Python"
-            icon: scan-search
-            guests:
-              - {op: python_nuke_dryrun, icon: flask-conical}
-              - {op: python_nuke_full, icon: trash-2, tone: burn}
-              - {op: python_nuke_keep_winget, icon: trash-2, tone: burn}
           - {op: cleanup_workspace, block: "Working folder", block_ru: "Рабочая папка", icon: trash-2, tone: burn}
 
       - id: program

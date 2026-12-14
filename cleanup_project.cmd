@@ -55,7 +55,6 @@ echo   - system_core\_fzf_tmp, system_core\fzf.exe
 echo   - Source\bin, Source\obj, Source\Ps\bin, Source\Ps\obj: what building App leaves
 echo   - the state of this machine's window in config: window_settings.json,
 echo     terminal_commands.json local command cache
-echo   - tools\codex_nuke\Logs and tools\python_nuke\Logs generated logs
 echo   - root licenses\ is preserved unchanged
 echo   - Python caches and coverage output
 echo   - snapshots in EVERY backup folder, the project's and each pack's:
@@ -117,8 +116,6 @@ call :RemoveFilesByPatternUnder "%BASE_DIR%\tests" "*.pyc"
 call :RemoveFilesByPatternUnder "%BASE_DIR%\tests" "*.pyo"
 call :RemoveFile "%BASE_DIR%\.coverage"
 call :RemoveFile "%BASE_DIR%\system_core\fzf.exe"
-call :RemoveFilesByPatternUnder "%BASE_DIR%\tools\codex_nuke\Logs" "*.log"
-call :RemoveFilesByPatternUnder "%BASE_DIR%\tools\python_nuke\Logs" "*.log"
 rem What the window of this machine remembers - its look, its size, its folders - is not source:
 rem a copy made for a release must not carry it. The window writes it anew at its first start.
 call :RemoveFile "%BASE_DIR%\config\window_settings.json"

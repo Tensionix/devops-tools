@@ -144,10 +144,6 @@
 - [Обслуживание и очистка > Очистка кэшей > Очистить кэш Premiere](#обслуживание-и-очистка--очистка-кэшей--очистить-кэш-premiere)
 - [Обслуживание и очистка > Очистка кэшей > Убрать ИИ-модель Chrome](#обслуживание-и-очистка--очистка-кэшей--убрать-ии-модель-chrome)
 - [Обслуживание и очистка > Очистка кэшей > Вернуть ИИ-модель Chrome](#обслуживание-и-очистка--очистка-кэшей--вернуть-ии-модель-chrome)
-- [Обслуживание и очистка > Очистка Python > Аудит Python](#обслуживание-и-очистка--очистка-python--аудит-python)
-- [Обслуживание и очистка > Очистка Python > Симуляция очистки Python](#обслуживание-и-очистка--очистка-python--симуляция-очистки-python)
-- [Обслуживание и очистка > Очистка Python > Полная очистка Python](#обслуживание-и-очистка--очистка-python--полная-очистка-python)
-- [Обслуживание и очистка > Очистка Python > Очистка Python без удаления через winget](#обслуживание-и-очистка--очистка-python--очистка-python-без-удаления-через-winget)
 - [Обслуживание и очистка > Очистить рабочую папку](#обслуживание-и-очистка--очистить-рабочую-папку)
 - [Очистить I/O](#очистить-io)
 
@@ -1459,7 +1455,7 @@ WSL, виртуальные машины и перенос AI-памяти оп�
 - Описание: Открыть project-local utility folder.
 - Риск: kind=`safe`
 - Параметры:
-  - `folder` — **Папка** (type=`select`, варианты `ripgrep`, `tools/network_cleaner`, `tools/python_nuke`, `tools/driver_firmware_audit`, `tools/ssh_keykit`, `tools/ssd_nvme_reset_wizard`, `tools/winre_extend`, `tools/disable_windows_proxy`, `tools/wires_wireless`, `tools/cache_cleaner`).
+  - `folder` — **Папка** (type=`select`, варианты `ripgrep`, `tools/network_cleaner`, `tools/driver_firmware_audit`, `tools/ssh_keykit`, `tools/ssd_nvme_reset_wizard`, `tools/winre_extend`, `tools/disable_windows_proxy`, `tools/wires_wireless`, `tools/cache_cleaner`).
 
 ### Обслуживание и очистка > Очистка кэшей > Замерить кэши
 
@@ -1508,34 +1504,6 @@ WSL, виртуальные машины и перенос AI-памяти оп�
 - Operation id: `cache_cleaner_chrome_undo`
 - Описание: Снять политику Chrome, поставленную кнопкой «Убрать ИИ-модель Chrome»; Chrome может снова скачать модель.
 - Риск: kind=`safe`, risk_level=`user_write`
-- Параметры: нет.
-
-### Обслуживание и очистка > Очистка Python > Аудит Python
-
-- Operation id: `python_nuke_audit`
-- Описание: Проверить Python installs, launchers, caches, переменные среды и PATH entries без изменений.
-- Риск: kind=`safe`, risk_level=`readonly`
-- Параметры: нет.
-
-### Обслуживание и очистка > Очистка Python > Симуляция очистки Python
-
-- Operation id: `python_nuke_dryrun`
-- Описание: Показать план очистки Python без изменений системы.
-- Риск: kind=`safe`, risk_level=`readonly`
-- Параметры: нет.
-
-### Обслуживание и очистка > Очистка Python > Полная очистка Python
-
-- Operation id: `python_nuke_full`
-- Описание: Удалить распространённые Python installs, launchers, pip cache, переменные среды и PATH entries. Сначала используй аудит/dry-run и проверь, какие installs попали в scope.
-- Риск: kind=`dangerous`, risk_level=`destructive`
-- Параметры: нет.
-
-### Обслуживание и очистка > Очистка Python > Очистка Python без удаления через winget
-
-- Operation id: `python_nuke_keep_winget`
-- Описание: Запустить очистку Python, но пропустить winget uninstall pass. Всё равно чистит launchers/cache/env/PATH в выбранном scope; сначала используй аудит/dry-run.
-- Риск: kind=`dangerous`, risk_level=`destructive`
 - Параметры: нет.
 
 ### Обслуживание и очистка > Очистить рабочую папку

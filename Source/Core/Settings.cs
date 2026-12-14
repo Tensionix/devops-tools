@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace AudionDevOpsTools.Core;
 
 /// <summary>
-/// config\window_settings.json: the look of this window alone - its theme, its language, its size, its fonts -
+/// config\window_settings.json: the look of this window alone - its theme, its language, its fonts -
 /// and its folder of destination by default. The engine never writes it. A Debug copy keeps the file beside itself: a
 /// check of the window must not change the look of the window the owner works in.
 /// </summary>
@@ -18,8 +18,6 @@ public sealed class Settings
     /// <summary>"" - none chosen yet: the language of the system is used. "ru" or "en" once a button was pressed.</summary>
     public string Lang { get; set; } = "";
 
-    public double Width { get; set; }
-    public double Height { get; set; }
 
     /// <summary>The fonts of the window and of the terminal by the names of their families; "" - JetBrains Mono, which the program ships.</summary>
     public string UiFont { get; set; } = "";

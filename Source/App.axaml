@@ -610,6 +610,13 @@
             <Setter Property="Padding" Value="11,3,11,4"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
+        <!-- The same description remains in each section tooltip on shorter desktops. -->
+        <Style Selector="Grid#SectionRow:not(.compact) ToggleButton.section">
+            <Setter Property="MinHeight" Value="46"/>
+        </Style>
+        <Style Selector="Grid#SectionRow.compact TextBlock.hint">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
         <Style Selector="ToggleButton.switch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource SwitchBg}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource Quasar}"/>

@@ -33,6 +33,7 @@ REMOVED_AFTER_RECORD = {"docs_pdf_plan", "docs_pdf_render", "docs_pdf_open", "in
 
 # Operations retired from System Manager when WSL and AI transfer moved to Dev Manager.
 REMOVED_AFTER_RECORD.update({
+    "python_nuke_audit", "python_nuke_dryrun", "python_nuke_full", "python_nuke_keep_winget",
     "ai_backup_export",
     "ai_backup_import",
     "ai_backup_merge",

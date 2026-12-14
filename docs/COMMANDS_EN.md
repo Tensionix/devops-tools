@@ -144,10 +144,6 @@
 - [Maintenance & Cleanup > Cache Cleaner > Clear Premiere cache](#maintenance--cleanup--cache-cleaner--clear-premiere-cache)
 - [Maintenance & Cleanup > Cache Cleaner > Remove Chrome AI model](#maintenance--cleanup--cache-cleaner--remove-chrome-ai-model)
 - [Maintenance & Cleanup > Cache Cleaner > Allow Chrome AI model again](#maintenance--cleanup--cache-cleaner--allow-chrome-ai-model-again)
-- [Maintenance & Cleanup > Python Nuke > Python Nuke audit](#maintenance--cleanup--python-nuke--python-nuke-audit)
-- [Maintenance & Cleanup > Python Nuke > Python Nuke dry run](#maintenance--cleanup--python-nuke--python-nuke-dry-run)
-- [Maintenance & Cleanup > Python Nuke > Python NUKE full](#maintenance--cleanup--python-nuke--python-nuke-full)
-- [Maintenance & Cleanup > Python Nuke > Python NUKE, keep winget](#maintenance--cleanup--python-nuke--python-nuke-keep-winget)
 - [Maintenance & Cleanup > Clear workspace](#maintenance--cleanup--clear-workspace)
 - [Clear I/O](#clear-io)
 
@@ -1459,7 +1455,7 @@ See the Audion Dev Manager guide for WSL, virtual machines and agent memory tran
 - Description: Open a project-local utility folder.
 - Risk: kind=`safe`
 - Parameters:
-  - `folder` — **Folder** (type=`select`, choices `ripgrep`, `tools/network_cleaner`, `tools/python_nuke`, `tools/driver_firmware_audit`, `tools/ssh_keykit`, `tools/ssd_nvme_reset_wizard`, `tools/winre_extend`, `tools/disable_windows_proxy`, `tools/wires_wireless`, `tools/cache_cleaner`).
+  - `folder` — **Folder** (type=`select`, choices `ripgrep`, `tools/network_cleaner`, `tools/driver_firmware_audit`, `tools/ssh_keykit`, `tools/ssd_nvme_reset_wizard`, `tools/winre_extend`, `tools/disable_windows_proxy`, `tools/wires_wireless`, `tools/cache_cleaner`).
 
 ### Maintenance & Cleanup > Cache Cleaner > Measure caches
 
@@ -1508,34 +1504,6 @@ See the Audion Dev Manager guide for WSL, virtual machines and agent memory tran
 - Operation id: `cache_cleaner_chrome_undo`
 - Description: Remove the Chrome policy set by Remove Chrome AI model; Chrome may download the model again.
 - Risk: kind=`safe`, risk_level=`user_write`
-- Parameters: none.
-
-### Maintenance & Cleanup > Python Nuke > Python Nuke audit
-
-- Operation id: `python_nuke_audit`
-- Description: Read-only scan of Python installs, launchers, caches, env vars and PATH entries.
-- Risk: kind=`safe`, risk_level=`readonly`
-- Parameters: none.
-
-### Maintenance & Cleanup > Python Nuke > Python Nuke dry run
-
-- Operation id: `python_nuke_dryrun`
-- Description: Simulate Python Nuke without changing the system.
-- Risk: kind=`safe`, risk_level=`readonly`
-- Parameters: none.
-
-### Maintenance & Cleanup > Python Nuke > Python NUKE full
-
-- Operation id: `python_nuke_full`
-- Description: Remove common Python installs, launchers, pip cache, env vars and PATH entries.
-- Risk: kind=`dangerous`, risk_level=`destructive`
-- Parameters: none.
-
-### Maintenance & Cleanup > Python Nuke > Python NUKE, keep winget
-
-- Operation id: `python_nuke_keep_winget`
-- Description: Run Python Nuke but skip the winget uninstall pass.
-- Risk: kind=`dangerous`, risk_level=`destructive`
 - Parameters: none.
 
 ### Maintenance & Cleanup > Clear workspace

@@ -1,6 +1,6 @@
 ---
 name: audion-system-manager
-description: Run and check the Windows operations of Audion System Manager using devops_cli.cmd. Use for networking, DNS, Wi-Fi, hosts, drivers, disks and WinRE, file associations, Windows profile migration, SSH and certificates, environment, caches and Python cleanup. Use when asked which operation does a Windows system task, how to check it, or how to review the inputs and roll it back.
+description: Run and check the Windows operations of Audion System Manager using devops_cli.cmd. Use for networking, DNS, Wi-Fi, hosts, drivers, disks and WinRE, file associations, Windows profile migration, SSH and certificates, environment and Windows caches. Use when asked which operation does a Windows system task, how to check it, or how to review the inputs and roll it back.
 ---
 
 # Audion System Manager
@@ -10,7 +10,7 @@ A portable Windows program for precise system operations. `Start.exe` opens the 
 operation of the console command `devops_cli.cmd` (Python, `system_core\`), and the window runs nothing the
 command cannot. The scripts of the operations run with `App\AudionPs.exe`, PowerShell 7 under the program's name.
 
-Use the Audion Dev Manager skill for WSL, VM modes and AI memory. Use the Audion Get Tools skill for WinGet packages and vendor downloads.
+Use the Audion Dev Manager skill for Python management, WSL, VM modes and AI memory. Use the Audion Get Tools skill for WinGet packages and vendor downloads.
 
 It is not a tuner or a debloater: each operation wraps one documented Windows mechanism, with explicit parameters,
 a risk label, a backup before a change, a confirmation and a log. Why things are as they are is in `MEMORY.md`;
@@ -49,7 +49,7 @@ and the log shows it replaced.
 | ДРАЙВЕРЫ (DRIVERS) | WINDOWS UPDATE: `driver_update_status`, block/unblock; ЗАМОК HWID: `hwid_driver_*`; NVIDIA: `nvidia_install`, driver block, `nvidia_audio_*`; DRIVER STORE: `driver_store_export`, `driver_store_restore`; АУДИТ: `driver_firmware_audit` |
 | АССОЦИАЦИИ (DEFAULT APPS) | MICROSOFT `default_apps_microsoft`, EDGE `default_apps_edge`, ПОЛИТИКА `default_apps_policy`, ОТСЛЕЖИВАНИЕ `default_apps_watch`, СНИМОК `default_apps_snapshot`, ГРУППЫ `default_apps_groups`, ОТЧЁТ `default_apps_overview` - each a form whose action field picks the step |
 | ЭКСПОРТ И ИМПОРТ | КОМПЛЕКТ `migration_*`; SSH `ssh_keykit_*`; СЕРТИФИКАТЫ `cert_*`; ДОСТУПЫ `access_*`; ШРИФТЫ И ОБОЛОЧКА `fonts_*`, `shell_*`; ЗАКЛАДКИ `browser_bookmarks_*` |
-| СИСТЕМА (SYSTEM) | СРЕДА: `preflight_status`, `runtime_status`, long paths; ДИСКИ: `storage_inventory`, `storage_disk_details`, SSD/NVMe wizard, removable disk, WinRE; ОЧИСТКА: `python_nuke_*`, `cache_cleaner_*`, `cleanup_workspace`; ПРОГРАММА: `open_tool_folder`, `ripgrep_status` |
+| СИСТЕМА (SYSTEM) | СРЕДА: `preflight_status`, `runtime_status`, long paths; ДИСКИ: `storage_inventory`, `storage_disk_details`, SSD/NVMe wizard, removable disk, WinRE; ОЧИСТКА: `cache_cleaner_*`, `cleanup_workspace`; ПРОГРАММА: `open_tool_folder`, `ripgrep_status` |
 
 `devops_cli.cmd describe` gives every operation with its fields and defaults. Beside the SOURCE and TARGET rows,
 `cleanup_input_output` clears `input` and `output` of the program and nothing else.
@@ -77,8 +77,8 @@ and the log shows it replaced.
   `system_core\services\devops_tools.py`.
 - **A backup before a change**: the boot configuration, associations, `hosts`, the network state, the Driver Store
   go to `backup\` first. Hosts depatch restores the pre-patch backup byte for byte, never line by line.
-- **Interactive destructive wizards stay interactive**: the SSD/NVMe Reset Wizard opens in an external console;
-  typed confirmations of `tools\...\Nuke.cmd` stay. The removable wipe and the WinRE wizard are not wizards: the
+- **Interactive destructive wizards stay interactive**: the SSD/NVMe Reset Wizard opens in an external console.
+  For removable wipe and WinRE, the
   disk is chosen in the window (`removable_disk`, `NUMBER:SIZE_GB`, never the system disk) and the question before
   the run is their only confirmation; both run in the terminal of the program.
 - **Secrets**: exports of SSH keys, PFX with private keys and Wi-Fi keys are secrets; never print their contents.

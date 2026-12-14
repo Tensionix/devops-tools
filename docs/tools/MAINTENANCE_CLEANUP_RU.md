@@ -1,6 +1,6 @@
 # Maintenance And Cleanup
 
-Порядок проверки кэшей, очистки Python и рабочей папки System Manager.
+Порядок проверки кэшей и рабочей папки System Manager.
 
 Все поля операций — в справочнике команд `docs\COMMANDS_RU.md`; в окне это `СИСТЕМА -> ОЧИСТКА`.
 
@@ -13,22 +13,6 @@ Cleanup-команды должны удалять только свой scope. 
 ## Кэши
 
 **Замерить кэши** показывает объём временных файлов старше суток, `pip`, `npm`, `NuGet` и медиакэша Adobe. Сверь список, прежде чем выбрать **Очистить кэши**. Windows Temp требует прав администратора.
-
-## Python Nuke
-
-`Python NUKE full` удаляет распространённые Python installs, launchers, Store Python/AppX, pip cache/config, env vars, PATH entries и uninstall registry entries.
-
-`Python NUKE, keep winget` пропускает winget uninstall pass, но остальные cleanup-шаги могут остаться destructive.
-
-Команда не должна трогать project venvs и сам tool folder. После реального nuke лучше reboot перед новой установкой Python.
-
-Проверяй особенно:
-
-- `python.exe` в PATH;
-- Python Launcher;
-- Store aliases;
-- pip/pipx/uv/conda следы;
-- user/system env vars.
 
 ## Clear Workspace
 
@@ -48,6 +32,5 @@ Cleanup-команды должны удалять только свой scope. 
 
 ```text
 Measure caches           -> показывает размеры и путь каждого кэша
-Python nuke dry run      -> перечисляет targets без удаления
 Clear workspace          -> target path внутри managed workspace
 ```
